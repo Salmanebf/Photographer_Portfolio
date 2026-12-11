@@ -1,6 +1,6 @@
 # Portfolio redesign — honest review, research, proposed direction
 
-Status: **draft for grilling** (2026-12-11). Decisions get written into the "Decisions" section at the end once agreed.
+Status: **grilling complete, decisions agreed** (2026-12-11). Agreed decisions are in the "Decisions" section at the end.
 Nothing here is implemented yet.
 
 ---
@@ -95,18 +95,20 @@ asked), with the honest structure of a commission studio.
 - **Look:** warm near-black, off-white text, gold reduced to a thin accent (no gold gradients). Letterbox 2.39:1 frames
   everywhere footage appears. Type = editorial serif for titles + neutral grotesk for text + mono for credits/timecode,
   chosen from families with an Arabic companion.
-- **Motion:** cuts and slow fades like an edit, not effects. Remove custom cursor, page-wide animated grain, scroll
-  bar, marquee, magnetic button. Content visible without waiting for scroll reveals.
+- **Motion:** all current effects stay (custom cursor, film grain, scroll progress, magnetic button, scroll reveals);
+  new pieces add edit-like motion (cuts, slow fades, video on hover/in view). *(Changed in round 2: the client keeps the effects.)*
 - **Home, as chapters:**
-  0. Opening — full-bleed letterboxed loop from his real footage, name, one-line point of view, two actions: *Watch the films* · *Commission a film*.
+  0. Opening — **the orbit hero stays** (cinematic redesign later, with his best shots); for now it only takes the new fonts and colours.
   I. Films — the index (4 rows: serif title, one-line logline, mono credits), hover/tap plays a letterboxed clip.
   II. Point of view — portrait + 3–5 lines of manifesto + who he is. Replaces the stats.
   III. Formats — Company story · Artist portrait · Family story: who it's for, length, what you get, example film, optional "from" price.
   IV. How a commission works — 4–5 steps, timeline, reply-time promise, short FAQ.
   V. Voices — real testimonials only, each tied to a film; hidden while there are none.
   VI. Start a conversation — form that asks format, timing, budget range.
-- **Film page = screening room:** big letterboxed player first, then logline, (for commissions) brief → approach →
-  result, credits in mono, stills, selections as text when real, next film.
+- **Rhythm:** dark chapters for watching (hero, films, voices); one warm-cream chapter for reading (formats + commission).
+- **Film page = screening room:** big letterboxed player first (still + "Trailer soon" when there is no video), then title,
+  logline and mono credits, the story, (for commissions) brief → approach → result, stills, selections as text when real,
+  next film + "Commission a film like this".
 - **Nav:** Films · About · Commission · Contact · EN/FR.
 
 ---
@@ -147,9 +149,24 @@ All free on Google Fonts (loaded through `next/font`, so host-neutral), each wit
 | 5 | Each format can show a **"from" price** (editable, hideable); the form asks a budget range | Here Now / Votary publish prices; it filters leads |
 | 6 | Keep the warm near-black; **gold becomes a thin accent only** (no gradients, no glossy gold buttons) | Keeps the client's root colours, drops the cliché |
 | 7 | Three-font system: **serif titles + sans text + mono credits**, Arabic match required | Field of Vision / Votary / Here Now pattern; Arabic is planned |
-| 8 | Remove custom cursor, page-wide animated grain, scroll bar, magnetic button, marquee; edit-like motion (cuts, slow fades, video on hover); text never waits on an animation | Effects stack read as a template and hide the work |
+| 8 | **Keep all current effects** (custom cursor, film grain, scroll progress, magnetic button, scroll reveals; the marquee stays but, with no awards, shows only real selections or hides); new motion is edit-like (cuts, slow fades, video on hover) | Client's choice in round 2 (reverses the round-1 recommendation to remove them) |
+| 9 | Type pairing **A: Cormorant (titles ≥ 32 px only) + Inter Tight + IBM Plex Mono**; Arabic **Amiri + IBM Plex Sans Arabic** | Most cinematic in the rendered specimen; Instrument Serif is over-used, Plex reads corporate; Amiri is the classic Naskh match |
+| 10 | Menu: **Films · About · Commission · Contact · EN/FR** ("Commission" = formats, process, FAQ) | 8 items was a site map for a one-page site |
+| 11 | Home alternates **dark chapters for watching and one cream chapter for reading** (formats + commission) | Votary pattern; ends the endless black while staying in the palette |
+| 12 | Film page order: player (wide frame; still + "Trailer soon" if no video) → title, logline, mono credits → story → brief/approach/result (commissions) → stills → selections if real → next film + CTA | Work first, then the context clients need |
+| 13 | Timeline chapter becomes **"How a commission works"**: compact steps + reply-time promise + short FAQ; `/timeline` page stays, renamed **Process** | Here Now pattern: process + reply time + FAQ convert |
+| 14 | Phones: each film row shows its still in the wide frame and plays its clip silently while in view (within the 3-at-once cap); hover preview is desktop-only | Touch has no hover |
+| 15 | Contact form: name, email, format (Company / Artist / Family / Other), timing, budget range (optional), message; reply promise + direct email beside it; stored in the existing `details` column | Qualifies leads without a database change; optional budget keeps private clients comfortable |
+| 16 | Hero, until its own round: new fonts/colours only (plain button, no chrome gradient), no structural change | Avoid a clash without pre-empting the hero round |
+| 17 | Build order: 1 tokens + fonts · 2 films list + film page · 3 point of view, formats, process · 4 voices + contact · 5 (later) cinematic hero. Each step done = checked in a browser at phone and desktop width, lint/typecheck/tests/build pass, docs + TESTING.md updated | CLAUDE.md requirements; smallest shippable slices |
 
 ## Left open
 
 - Where the filmmaker is based, target markets, real footage, real name/copy — **after he provides the work**.
-- Orbit hero cinematic redesign — later round, with his best shots.
+- Orbit hero cinematic redesign — later round, with his best shots (reference: honest.fi).
+- Format prices, currency and lengths — need the filmmaker's real offer and market.
+- Real testimonials and selections — sections stay hidden until they exist.
+- Film page content that stays invisible until its scroll reveal fires (seen in a full-page capture): keep the reveal
+  effect, but check during step 2 whether real visitors can hit it, and fix it as a bug if so.
+- Arabic launch timing — fonts are chosen; translations wait for the content.
+- Next.js 16.4.0 security advisory reported by `next dev` — separate upgrade task.
