@@ -4,7 +4,7 @@ This file is **for you (the client)**. Updates were built and tested by the deve
 later — so every update below says (1) what changed, (2) what was already verified and how, (3) exact steps for you,
 and (4) what could **not** be tested. It is updated with every phase / update (newest first).
 
-Last updated: 2026-10-13 (hero round 1b) · Branch: `claude/great-faraday-0gulud`
+Last updated: 2026-12-11 (redesign step 1: type and colour) · Branch: `claude/laughing-heisenberg-ri2u0g`
 
 **Legend:** ✅ verified by the developer (evidence given) · 🧪 you test (steps given) · ⚠️ **not tested — focus here**
 
@@ -18,7 +18,7 @@ Needs Node 22 and Git. No accounts needed.
 
 ```bash
 git clone https://github.com/Salmanebf/Photographer_Portfolio && cd Photographer_Portfolio
-git checkout claude/great-faraday-0gulud
+git checkout claude/laughing-heisenberg-ri2u0g
 npm ci
 npm run lint && npm run typecheck && npm test      # expect: all pass (209 tests; 5 are skipped without TEST_DATABASE_URL)
 npm run dev                                         # open http://localhost:3000
@@ -57,6 +57,7 @@ Everything the developer could **not** check. Tick them off as you verify; tell 
 | 🟡 | Windows/macOS local dev (in-process Postgres) | Tested on Linux only | U4 · step 1 |
 | 🔴 | **The real Studio inside the new `/admin/studio` box** (menu above it, popups/dialogs, phone), and returning to the same document after sign-in | No Sanity project; only the box geometry was checked | U11 |
 | 🔴 | **Owner area on the real HTTPS site**: sign-in with `ADMIN_PASSWORD`, `Secure` cookie, Preview URLs, locked when the variable is missing; the real Studio after sign-in | Nothing deployed; tested on a local built server | U10 |
+| 🟠 | **New fonts and gold accents (U14)** on Safari / iPhone / Firefox and a real phone; how the serif hero headline looks to you; font loading on a slow connection | Checked only in headless Chromium (desktop 1440 px, phone 390 px) | U14 |
 | 🟠 | **Hero round 1 + 1b (U12, U13)**: whether the ring motion/flip/sizes/"fullness" are what you want with your real wide/tall videos; six-to-eight clips at once on a real phone; Safari/iPhone/Firefox 3D flips + blur; real Bunny clips; the Hero fields and *Preview loop shape* in real Sanity | Judged from screenshots/numbers in headless Chromium with local test clips | U12, U13 |
 | 🟠 | **Lighthouse LCP ≤ 2.5 s** (lab: 3.8 s; real browser 0.2 s; the lab gives ~3.5 s even on a plain page) | Cause is site-wide in the simulation; not yet investigated | U9 |
 | 🟡 | Database rate limit on real serverless instances + Neon cold start; email from your own domain (`CONTACT_FROM_EMAIL`) | No Neon / Vercel / Resend accounts | U9 · steps 10–11 |
@@ -65,6 +66,50 @@ Everything the developer could **not** check. Tick them off as you verify; tell 
 
 Neon (database) · Sanity (CMS) · Bunny (video) · Vercel (hosting). All have free tiers/trials; the step-by-step guide to create them and
 plug them in is [`SERVICES-SETUP.md`](./SERVICES-SETUP.md) (more detail in [`DEPLOYMENT.md`](./DEPLOYMENT.md) and [`PERFORMANCE.md`](./PERFORMANCE.md)).
+
+---
+
+## U14 · 2026-12-11 — Redesign step 1: new fonts, gold as an accent, hero restyled (no structural change)
+
+**What changed**
+- The redesign plan is agreed — read `.notes/design/redesign-research.md` (review, research, the 17 decisions, what is left open).
+- **Fonts:** titles are now **Cormorant** (a classic serif, used only at 32 px and up), text is **Inter Tight**, and small
+  labels, credits and the menu are **IBM Plex Mono**. The old fonts (Geist, Archivo) are gone.
+- **Bug fixed on the way:** the body font was never applied before — the site was showing your computer's default font.
+- **Gold is now an accent only:** no gold gradients and no gold-filled buttons. Main buttons (*Send message*,
+  *Discuss this project*, the menu button on phones) are off-white and turn gold on hover.
+- **Hero (style only — the real redesign comes later with the filmmaker's shots):** the headline is set in serif capitals
+  like a film title card with the last line in gold italic; the button is a plain off-white pill (it still leans toward the
+  pointer and swells); card captions are in the mono font.
+- **All effects are kept:** custom cursor, film grain, scroll bar, magnetic button, scroll reveals, marquee.
+
+**What the developer verified, and how**
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (209 passed, 5 skipped without a test database), `npm run build` | pass |
+| Dev server and production server (`npm start`) in headless Chromium at 1440 px and 390 px: home (every section), film page, `/fr/timeline`, 404, `/admin/login` | pages render, no console errors (only the expected 404 status on the 404 page) |
+| Fonts actually used (read from the browser): Cormorant, Inter Tight, IBM Plex Mono loaded; titles computed as Cormorant, body text as Inter Tight | pass |
+| French accents in Cormorant (`/fr/timeline`: "Comment naît un projet", "Découverte", "Étape") | render correctly |
+| Screenshots compared before/after for every home section, desktop and phone | headings serif, labels mono, no gold gradients or gold-filled buttons left on public pages |
+
+**How you test it (10 minutes)**
+1. `npm run dev`, open `http://localhost:3000/en`.
+2. **Hero:** headline in serif capitals, last line ("WORDS") in gold italic; the button "ADD YOUR IDEA" is off-white,
+   leans toward your mouse and swells as you approach. Expected: no metallic gradient on the headline, no glossy gold.
+3. **Scroll the page:** every section title is serif; the small labels above them, the film credits (place · year ·
+   minutes), the menu and EN/FR are in the typewriter-style font. The quote in *About* ends in gold italic.
+4. **Buttons:** *Send message* (contact) and *Discuss this project* (open a film) are off-white and turn gold on hover.
+5. **Effects still there:** the custom cursor, the moving grain, the thin progress bar at the top (now plain gold), the magnetic button.
+6. Repeat 2–4 in **French** (`/fr`) and on your **phone** (or a narrow browser window): no text cut off, accents correct.
+7. Open a wrong address (e.g. `/en/xyz`) → the 404 title is serif.
+
+**⚠️ Not tested by the developer**
+- **Safari / iPhone / Firefox and a real phone** (only headless Chromium here).
+- **How the new look feels to you** — the plan's choices, judged from screenshots only.
+- **Fonts on a slow connection** (the serif swaps in after the fallback; check the headline does not jump much).
+- **Lighthouse LCP** with the new fonts (not re-measured; the LCP issue is already on the launch list).
+- **The Sanity Studio** look: the owner pages now also load the new fonts; the Studio itself keeps its own fonts (no Sanity project to check).
+- Not changed yet (later steps): the award numbers/ticker, services, menu items and hero layout still show the old placeholder structure.
 
 ---
 

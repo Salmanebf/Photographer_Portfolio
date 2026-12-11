@@ -42,7 +42,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
     <section id="testimonials" className="py-24 sm:py-36 relative overflow-hidden">
       <div className="absolute inset-0 flex items-center overflow-hidden pointer-events-none opacity-[0.012]" aria-hidden="true">
         <div className="animate-marquee whitespace-nowrap">
-          <span className="text-[18vw] font-bold uppercase">
+          <span className="text-[18vw] font-title italic">
             Words &nbsp; Trust &nbsp; Story &nbsp; Truth &nbsp; Words &nbsp; Trust &nbsp; Story &nbsp; Truth &nbsp;
           </span>
         </div>
@@ -71,7 +71,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
                   &ldquo;
                 </div>
 
-                <blockquote className="text-xl sm:text-2xl md:text-3xl text-foreground font-medium leading-[1.45] tracking-tight mb-12">
+                <blockquote className="font-title italic text-[2rem] sm:text-4xl md:text-[2.75rem] text-foreground leading-[1.2] mb-12">
                   {current.content}
                 </blockquote>
 
@@ -86,7 +86,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
                     </div>
                   </div>
                   {current.project && (
-                    <span className="text-[9px] uppercase tracking-[0.4em] text-gold border border-gold/20 px-3 py-1.5">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-gold border border-gold/20 px-3 py-1.5">
                       {current.project}
                     </span>
                   )}

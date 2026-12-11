@@ -48,10 +48,10 @@ export default function Timeline({ steps, variant = 'summary' }: TimelineProps) 
                   aria-hidden="true"
                   className="absolute -start-[5px] top-2 size-[9px] rounded-full bg-gold/50 ring-4 ring-background group-hover:bg-gold transition-colors duration-500"
                 />
-                <p className="text-[10px] uppercase tracking-[0.4em] text-gold/80 mb-2">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold/80 mb-2">
                   {t('step', { n: i + 1 })}
                 </p>
-                <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-2 group-hover:text-gold transition-colors duration-500">
+                <h3 className="font-title text-[2rem] sm:text-4xl text-foreground mb-3 group-hover:text-gold transition-colors duration-500">
                   {step.title}
                 </h3>
                 {step.description && (
@@ -70,7 +70,7 @@ export default function Timeline({ steps, variant = 'summary' }: TimelineProps) 
           {full ? (
             <Link
               href="/#contact"
-              className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-gold hover:underline underline-offset-8"
+              className="font-mono inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-gold hover:underline underline-offset-8"
             >
               {t('cta')}
               <ArrowUpRight className="size-4 rtl:-scale-x-100" />
@@ -78,7 +78,7 @@ export default function Timeline({ steps, variant = 'summary' }: TimelineProps) 
           ) : (
             <Link
               href="/timeline"
-              className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-gold hover:underline underline-offset-8"
+              className="font-mono inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-gold hover:underline underline-offset-8"
             >
               {t('more')}
               <ArrowUpRight className="size-4 rtl:-scale-x-100" />

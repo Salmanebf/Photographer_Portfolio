@@ -75,7 +75,7 @@ export default function Portfolio({ projects }: PortfolioProps) {
               role="tab"
               aria-selected={activeFilter === cat}
               onClick={() => setActiveFilter(cat)}
-              className={`text-[10px] uppercase tracking-[0.3em] font-medium pb-1.5 transition-all duration-400 border-b ${
+              className={`font-mono text-[11px] uppercase tracking-[0.16em] font-medium pb-1.5 transition-all duration-400 border-b ${
                 activeFilter === cat
                   ? 'text-gold border-gold'
                   : 'text-muted-foreground hover:text-foreground border-transparent'
@@ -116,7 +116,7 @@ export default function Portfolio({ projects }: PortfolioProps) {
                 <div className="w-12 h-12 rounded-full border border-gold/20 flex items-center justify-center mb-5">
                   <div className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
                 </div>
-                <div className="text-[9px] uppercase tracking-[0.5em] text-gold mb-3">
+                <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold mb-3">
                   {t('preview')}
                 </div>
                 <p className="text-sm text-muted-foreground max-w-[200px] leading-relaxed">
@@ -154,20 +154,20 @@ export default function Portfolio({ projects }: PortfolioProps) {
                       transition={{ delay: 0.25, duration: 0.5 }}
                       className="absolute bottom-0 inset-x-0 p-6"
                     >
-                      <div className="text-[9px] uppercase tracking-[0.4em] text-gold mb-2">
+                      <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold mb-2">
                         {categoryLabel(displayProject.category)}
                       </div>
-                      <div className="text-2xl font-bold text-foreground leading-tight">
+                      <div className="font-title text-[2rem] text-foreground">
                         {displayProject.title}
                       </div>
-                      <div className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-2">
+                      <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground mt-2">
                         {displayProject.location} · {displayProject.year}
                       </div>
                     </motion.div>
 
                     <div className="absolute top-4 start-4 flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-gold animate-pulse" />
-                      <span className="text-[8px] uppercase tracking-[0.4em] text-gold">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
                         {t('previewing')}
                       </span>
                     </div>
@@ -219,15 +219,15 @@ function ProjectRow({
       >
         <div className="flex items-start justify-between gap-8">
           <div className="flex items-start gap-6 flex-1 min-w-0">
-            <span className="text-gold text-[10px] tracking-[0.3em] font-medium mt-2.5 shrink-0 tabular-nums">
+            <span className="font-mono text-gold text-[11px] tracking-[0.16em] font-medium mt-2.5 shrink-0 tabular-nums">
               {num}
             </span>
 
             <div className="flex-1 min-w-0">
-              <h3 className="text-2xl sm:text-3xl font-bold text-foreground group-hover:text-gold transition-colors duration-400 truncate">
+              <h3 className="font-title text-[2rem] sm:text-[2.5rem] text-foreground group-hover:text-gold transition-colors duration-400 truncate">
                 {project.title}
               </h3>
-              <div className="flex items-center gap-3 mt-2 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+              <div className="font-mono flex items-center gap-3 mt-2 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
                 <span>{project.location}</span>
                 <span className="text-gold/40">·</span>
                 <span>{project.year}</span>
@@ -279,14 +279,14 @@ function MobileProjectCard({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-background/10 to-transparent" />
           <div className="absolute top-3 start-3 flex items-center gap-2">
-            <span className="text-gold text-[9px] tracking-[0.3em] font-medium">{num}</span>
-            <span className="text-[9px] uppercase tracking-[0.3em] text-foreground bg-background/60 backdrop-blur-sm px-2 py-1">
+            <span className="font-mono text-gold text-[11px] tracking-[0.16em] font-medium">{num}</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-foreground bg-background/60 backdrop-blur-sm px-2 py-1">
               {categoryLabel(project.category)}
             </span>
           </div>
         </div>
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-lg font-bold text-foreground group-hover:text-gold transition-colors">
+          <h3 className="font-title text-[2rem] text-foreground group-hover:text-gold transition-colors">
             {project.title}
           </h3>
           <ArrowUpRight
@@ -294,7 +294,7 @@ function MobileProjectCard({
             className="text-gold shrink-0 mt-0.5 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform"
           />
         </div>
-        <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mt-1.5">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground mt-1.5">
           {project.location} · {project.year}
         </p>
       </Link>

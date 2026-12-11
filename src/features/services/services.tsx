@@ -30,11 +30,11 @@ export default function Services({ services }: ServicesProps) {
               key={service.title}
               className="group grid grid-cols-[60px_1fr_auto] sm:grid-cols-[80px_1fr_auto] gap-6 sm:gap-10 py-8 sm:py-10 border-b border-border/40 hover:border-gold/30 transition-colors duration-500"
             >
-              <div className="text-3xl sm:text-4xl font-bold text-gold/20 group-hover:text-gold/50 transition-colors duration-500 leading-none tabular-nums">
+              <div className="font-mono text-sm text-gold/50 group-hover:text-gold transition-colors duration-500 leading-none tabular-nums pt-3">
                 {String(i + 1).padStart(2, '0')}
               </div>
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-2 group-hover:text-gold transition-colors duration-400">
+                <h3 className="font-title text-[2rem] sm:text-4xl text-foreground mb-3 group-hover:text-gold transition-colors duration-400">
                   {service.title}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">

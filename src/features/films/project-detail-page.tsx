@@ -70,7 +70,7 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
         >
           <Link
             href="/#portfolio"
-            className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-muted-foreground hover:text-gold transition-colors duration-300 group bg-background/70 backdrop-blur-md px-4 py-2.5 border border-border/40 hover:border-gold/40"
+            className="font-mono inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-gold transition-colors duration-300 group bg-background/70 backdrop-blur-md px-4 py-2.5 border border-border/40 hover:border-gold/40"
           >
             <ArrowLeft
               size={14}
@@ -89,10 +89,10 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           transition={{ delay: 0.3, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="mb-10"
         >
-          <span className="inline-block text-[9px] uppercase tracking-[0.5em] text-gold mb-4">
+          <span className="font-mono inline-block text-[11px] uppercase tracking-[0.18em] text-gold mb-4">
             {tc.has(project.category) ? tc(project.category) : project.category}
           </span>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-4 text-foreground">
+          <h1 className="font-title text-5xl sm:text-6xl md:text-7xl mb-4 text-foreground">
             {project.title}
           </h1>
           {project.subtitle && (
@@ -134,7 +134,7 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
               ref={synopsisRef}
               className={`slide-left ${synopsisRevealed ? 'revealed' : ''}`}
             >
-              <h2 className="text-[9px] uppercase tracking-[0.5em] text-gold mb-5">
+              <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold mb-5">
                 {t('synopsis')}
               </h2>
               <p className="text-foreground leading-relaxed whitespace-pre-line">
@@ -147,7 +147,7 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                 ref={galleryRef}
                 className={`scale-fade ${galleryRevealed ? 'revealed' : ''}`}
               >
-                <h2 className="text-[9px] uppercase tracking-[0.5em] text-gold mb-5">
+                <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold mb-5">
                   {t('gallery')}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -180,7 +180,7 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           >
             {project.awards.length > 0 && (
               <div>
-                <h2 className="text-[9px] uppercase tracking-[0.5em] text-gold mb-5">
+                <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold mb-5">
                   {t('awards')}
                 </h2>
                 <div className="space-y-0">
@@ -198,7 +198,7 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             )}
 
             <div>
-              <h2 className="text-[9px] uppercase tracking-[0.5em] text-gold mb-5">
+              <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold mb-5">
                 {t('credits')}
               </h2>
               <div className="space-y-3">
@@ -207,7 +207,7 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                     key={`${credit.role}-${i}`}
                     className="flex justify-between items-baseline gap-4"
                   >
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
                       {credit.role}
                     </span>
                     <span className="text-sm text-foreground text-end">
@@ -220,7 +220,7 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
 
             {project.tags.length > 0 && (
               <div>
-                <h2 className="text-[9px] uppercase tracking-[0.5em] text-gold mb-4">
+                <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold mb-4">
                   {t('topics')}
                 </h2>
                 <div className="flex flex-wrap gap-1.5">
@@ -238,7 +238,7 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
 
             <Link
               href="/#contact"
-              className="group flex items-center justify-center gap-2 w-full px-6 py-4 bg-gold text-background font-semibold text-[11px] uppercase tracking-[0.25em] hover:bg-gold/90 transition-all duration-300"
+              className="font-mono group flex items-center justify-center gap-2 w-full px-6 py-4 bg-foreground text-background font-medium text-[11px] uppercase tracking-[0.18em] hover:bg-gold transition-all duration-300"
             >
               {t('discuss')}
               <ArrowRight

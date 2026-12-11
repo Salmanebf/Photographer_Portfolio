@@ -28,7 +28,7 @@ export default function AwardsMarquee({ items }: AwardsMarqueeProps) {
         {[...AWARDS, ...AWARDS].map((award, i) => (
           <span
             key={i}
-            className="flex items-center gap-12 text-2xl sm:text-3xl font-bold tracking-tight text-muted-foreground/40 hover:text-gold transition-colors duration-500"
+            className="flex items-center gap-12 font-title italic text-[2rem] sm:text-[2.5rem] text-muted-foreground/50 hover:text-gold transition-colors duration-500"
           >
             {award}
             <span className="w-1.5 h-1.5 rounded-full bg-gold/60 shrink-0" />

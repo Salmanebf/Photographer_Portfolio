@@ -25,6 +25,7 @@ Dark editorial design, one page per film, lots of short looping video, a CMS the
 | Contact email      | **Resend** (optional)           | Email notification on a new message                   | One handler: `features/contact/handlers/email.ts` |
 
 Front end: **Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · Framer Motion** · translations with **next-intl**.
+Type: **Cormorant** (titles, 32 px and up — `font-title`), **Inter Tight** (text), **IBM Plex Mono** (labels, credits), loaded with `next/font` in `src/app/fonts.ts`; gold (`--gold`) is an accent only.
 Language: TypeScript. Tests: Vitest. CI: GitHub Actions.
 
 ```
@@ -51,8 +52,9 @@ Services (what I offer) · Timeline · Reviews ("What Clients Say") · Contact �
 `/<language>/work/<slug>` and the full process at `/<language>/timeline`. Every page exists in **English (`/en`) and French (`/fr`)**,
 with a language switcher in the header; the right-to-left layout for Arabic is prepared but Arabic is not enabled yet.
 
-**Next** (details in the roadmap): the foundations above get refined section by section — creative About that sells a filmmaker
-with no awards yet, the look of Projects / Services / Reviews, the Timeline detail page — then launch (domain, analytics, backups).
+**Next** (details in the roadmap and `.notes/design/redesign-research.md`): the redesign continues step by step — films list and
+a "screening room" film page, point of view instead of award numbers, three commission formats with a process and FAQ, real
+testimonials and a better contact form, then a cinematic hero with the filmmaker's best shots — then launch (domain, analytics, backups).
 Later: a photo gallery page.
 
 ---
@@ -218,7 +220,7 @@ not replace checking against a real Sanity project (see `docs/TESTING.md`).
   `src/messages/<code>.json`, add `<code>.ts` next to each `fr.ts` (site: `src/lib/content`; films, services, testimonials,
   photography: their `content/` folders) and register it in that folder's `index.ts` (site: `shared/content/site-settings.ts`). The CMS
   boxes, hreflang, sitemap, `<html lang dir>` and mirrored layout follow automatically (see `docs/ROADMAP.md` for what
-  Arabic still needs: translations, a font, a review of the remaining directional animations).
+  Arabic still needs: translations, loading its fonts — chosen: Amiri + IBM Plex Sans Arabic — and a review of the remaining directional animations).
 
 ### Videos
 

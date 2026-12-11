@@ -1,7 +1,7 @@
 # Roadmap & decisions
 
 Keep this file current: update the status column and decision log whenever work lands.
-Last updated: 2026-10-13 (hero round 1b).
+Last updated: 2026-12-11 (redesign plan agreed; step 1 — type and colour — done).
 
 ## Goal
 
@@ -18,7 +18,7 @@ content is replaced later. Heavy use of short video must not hurt loading.
 | —  | Hosting stack & database | ✅ Done (pulled forward from 6) | PostgreSQL (Neon) via `DATABASE_URL` replaces Prisma/SQLite; host-neutral build; `DEPLOYMENT.md`; portability test |
 | 3  | i18n                     | ✅ Done *(French is a draft needing native review; Arabic prepared, not enabled)* | `/en` `/fr` URLs, `/` redirect, UI messages, French content, per-language CMS fields, language switcher, hreflang + sitemap, RTL-ready layout, contact errors/locale in your language |
 | 4  | Content model & CMS      | ✅ Done *(real Sanity not yet verified — see TESTING)* | Data layer split per feature (`cmsFetch`), photo-series model (no page yet), awards band / "how I work" steps / SEO keywords & sharing image editable, branded + organised Studio, secret-link draft preview, fake-Sanity test tool |
-| 5  | Sections & design        | 🟡 Foundation done — **section-by-section refinement next** | Done: orbit hero with project cards (round 1 of the hero refinement done: see U12), headline paints immediately, Timeline section + `/timeline` page, Projects / Services (offer only) / Reviews renames, nav & footer. **Still to do, from the client's instructions:** creative About, Projects look, Services look, Testimonials restyle, Timeline detail-page design, photo gallery page |
+| 5  | Sections & design        | 🟡 **Redesign in progress** (plan: `.notes/design/redesign-research.md`) | Done: orbit hero foundation (U12–U13), Timeline section + `/timeline`, renames, nav & footer, **redesign step 1: type system + colour accents (U14)**. Next, in order: 2 films list + film page (screening room) · 3 point of view, formats (Company / Artist / Family), process + FAQ · 4 voices + contact form · 5 cinematic orbit hero with the filmmaker's best shots (when he provides them). Later: photo gallery page |
 | 6  | Contact rework           | ✅ Done *(real Neon / Resend domain unverified — see TESTING U9)* | DB-backed rate limit (hashed visitors, memory fallback), honeypot + too-fast + link limit, `CONTACT_FROM_EMAIL`, booking-ready `kind`/`details` |
 | 7  | Launch                   | Planned       | Domain & DNS, redirects, analytics, backups, editor walkthrough |
 | ∞  | Later                    | Ideas         | Photo gallery page, booking form, Arabic, prints/client galleries (separate scope) |
@@ -70,6 +70,8 @@ Estimate for 3–7 was ~3–4 weeks of work at the time of planning; real time d
 | 2026-10-12 | "How I work" steps now feed the **Timeline** (section + `/timeline`), Services shows only the offer | Client's section list; the step model is reused |
 | 2026-10-12 | Contact rate limit in the database; spam checks without CAPTCHA (honeypot, sent-too-fast, >3 links); `kind` + `details jsonb` on messages | Holds across serverless instances; CAPTCHAs hurt real clients; a booking form must not need a migration |
 | 2026-10-12 | Owner area: `/admin/messages` inbox + password gate (`ADMIN_PASSWORD`, signed 8 h cookie) on it and `/admin/studio`; checked in each page on the server, **no middleware**; locked (404) in production when unset; never linked from public files (test-enforced) | Client wants a private inbox and a protected Studio; middleware/proxy would break host-neutrality; a single owner needs no user database |
+| 2026-12-11 | **Redesign plan agreed** ("screening room + practice"): keep the orbit hero (cinematic round later); remove award/number blocks; formats Company story · Artist portrait · Family story with optional "from" prices; gold as accent only; keep all current effects; menu Films · About · Commission · Contact; one cream reading chapter; full list in `.notes/design/redesign-research.md` | Honest review + research on 15 film/commission studio sites (9 checked visually); client's answers in two rounds |
+| 2026-12-11 | Type system: **Cormorant** (titles ≥ 32 px) + **Inter Tight** (text) + **IBM Plex Mono** (labels/credits); Arabic later with Amiri + IBM Plex Sans Arabic | Rendered specimen on the site colours; Instrument Serif is over-used, Plex Serif reads corporate; Amiri is the classic Naskh match |
 | 2026-10-13 | Hero cards take their video's shape (landscape / portrait / square; Studio field *Preview loop shape*, else detected from the clip), equal area per shape; card count 3–8 chosen from screen size and card shapes (target ≈ 40 % coverage), wide/tall alternate | Client's videos will be a mix of wide and tall; the ring must never look crowded or bare |
 | 2026-10-13 | Hero round 1: dark stage is the only default, picture optional (Studio), **no hero video background**, eyebrow/name fields removed (Hero tab = headline, tagline, optional image); **6 cards** centred on the headline, video on both faces (only the facing face plays, own 6-clip allowance, picture always underneath), one tilted ring at equal speed with coin flips, pointer/scroll reactive; big magnetic CTA; nav "Collaborate" removed | Client's feedback on the first version; equal speed removes card collisions; both faces need video because cards flip |
 | 2026-10-12 | Studio moved to `/admin/studio` under the owner header; `/admin` → login → last owner page (path-only cookie, re-validated) else inbox; `/studio` is 404 | Everything private lives under one prefix; client asked for the shared menu and "return to where I was" |
@@ -88,7 +90,7 @@ Estimate for 3–7 was ~3–4 weeks of work at the time of planning; real time d
   a public photo gallery page, image `blur` placeholders.
 - **French text is a draft** (placeholder content translated for structure). It must be reviewed by a native speaker, and
   real content re-translated, before launch. The gender-neutral wording should be settled with the filmmaker.
-- **Arabic** (planned later) still needs: translations, an Arabic font (the current fonts are Latin only), a native review,
+- **Arabic** (planned later) still needs: translations, its fonts loaded (chosen: Amiri + IBM Plex Sans Arabic; the current fonts are Latin only), a native review,
   and a pass over the directional hover/slide animations that are not mirrored yet (small hover nudges on film rows and
   the hero/letterbox bars). The layout, `dir="rtl"`, the CMS boxes, hreflang and sitemap are already prepared and were
   checked with a temporary fake Arabic language.

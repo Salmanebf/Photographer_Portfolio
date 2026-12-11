@@ -1,7 +1,7 @@
 # Portfolio redesign — honest review, research, proposed direction
 
-Status: **grilling complete, decisions agreed** (2026-12-11). Agreed decisions are in the "Decisions" section at the end.
-Nothing here is implemented yet.
+Status: **decisions agreed; step 1 (type + colour) built** (2026-12-11, see docs/TESTING.md U14). Agreed decisions are in the "Decisions" section at the end.
+Steps 2–5 are not built yet.
 
 ---
 

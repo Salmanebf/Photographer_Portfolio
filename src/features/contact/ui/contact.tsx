@@ -123,7 +123,7 @@ export default function Contact({ settings }: ContactProps) {
                 <div className="space-y-2">
                   <label
                     htmlFor="contact-name"
-                    className="text-[9px] uppercase tracking-[0.4em] text-muted-foreground block"
+                    className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground block"
                   >
                     {t('name')}
                   </label>
@@ -140,7 +140,7 @@ export default function Contact({ settings }: ContactProps) {
                 <div className="space-y-2">
                   <label
                     htmlFor="contact-email"
-                    className="text-[9px] uppercase tracking-[0.4em] text-muted-foreground block"
+                    className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground block"
                   >
                     {t('email')}
                   </label>
@@ -160,7 +160,7 @@ export default function Contact({ settings }: ContactProps) {
               <div className="space-y-2 mb-8">
                 <label
                   htmlFor="contact-subject"
-                  className="text-[9px] uppercase tracking-[0.4em] text-muted-foreground block"
+                  className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground block"
                 >
                   {t('project')}
                 </label>
@@ -177,7 +177,7 @@ export default function Contact({ settings }: ContactProps) {
               <div className="space-y-2 mb-10">
                 <label
                   htmlFor="contact-message"
-                  className="text-[9px] uppercase tracking-[0.4em] text-muted-foreground block"
+                  className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground block"
                 >
                   {t('message')}
                 </label>
@@ -195,7 +195,7 @@ export default function Contact({ settings }: ContactProps) {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gold text-background hover:bg-gold/90 h-13 py-4 text-[11px] uppercase tracking-[0.3em] font-semibold transition-all duration-300 rounded-none"
+                className="font-mono w-full bg-foreground text-background hover:bg-gold h-13 py-4 text-[11px] uppercase tracking-[0.18em] font-medium transition-all duration-300 rounded-none"
               >
                 {isSubmitting ? (
                   <span className="flex items-center gap-2">
@@ -219,7 +219,7 @@ export default function Contact({ settings }: ContactProps) {
               <div className="border border-gold/20 p-6 bg-gold/[0.03]">
                 <div className="flex items-center gap-2 mb-3">
                   <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-[9px] uppercase tracking-[0.4em] text-emerald-400 font-semibold">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-400 font-medium">
                     {t('available')}
                   </span>
                 </div>
@@ -239,7 +239,7 @@ export default function Contact({ settings }: ContactProps) {
                       <Icon size={15} className="text-gold" />
                     </div>
                     <div>
-                      <div className="text-[9px] uppercase tracking-[0.4em] text-muted-foreground mb-0.5">
+                      <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-0.5">
                         {item.label}
                       </div>
                       {isEmail ? (
@@ -261,7 +261,7 @@ export default function Contact({ settings }: ContactProps) {
             <div className="section-divider" />
 
             <div>
-              <h3 className="text-[9px] uppercase tracking-[0.4em] text-gold font-medium mb-3">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold font-medium mb-3">
                 {t('studioHours')}
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">

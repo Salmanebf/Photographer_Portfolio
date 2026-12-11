@@ -38,7 +38,7 @@ export default function LanguageSwitcher({ className = '' }: LanguageSwitcherPro
             aria-label={t('switchTo', { language: localeNames[code] })}
             title={localeNames[code]}
             data-cursor="hover"
-            className={`px-1.5 py-1 text-[10px] uppercase tracking-[0.2em] font-medium transition-colors duration-300 ${
+            className={`px-1.5 py-1 font-mono text-[11px] uppercase tracking-[0.16em] font-medium transition-colors duration-300 ${
               code === current ? 'text-gold' : 'text-muted-foreground hover:text-foreground'
             }`}
           >

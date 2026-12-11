@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { geistSans, geistMono } from '../fonts'
+import { fontVariables } from '../fonts'
 import '../globals.css'
 import { adminState } from '@/shared/admin/session'
 import { isSignedIn } from '@/shared/admin/guard'
@@ -19,7 +19,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <html lang={locale} className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${fontVariables} font-sans antialiased bg-background text-foreground`}
       >
         <header className="border-b border-border/40 h-16">
           <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-6">

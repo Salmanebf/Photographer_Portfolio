@@ -2,6 +2,19 @@
 
 Notable changes, newest first. Roadmap status lives in [`docs/ROADMAP.md`](./docs/ROADMAP.md).
 
+## 2026-12-11 — Redesign step 1: new type system and colour accents
+
+- Redesign plan agreed (review, research, 17 decisions): [`.notes/design/redesign-research.md`](./.notes/design/redesign-research.md).
+- **Fonts:** Cormorant for titles (32 px and up), Inter Tight for text, IBM Plex Mono for small labels, credits and
+  timecodes (Geist and Archivo removed). Arabic will pair Amiri + IBM Plex Sans Arabic when it ships.
+- **Fix:** the body font was never applied (the font variable lived on `<body>` but `html` asked for it), so the site
+  showed the system font; `font-sans` is now set on `<body>`.
+- **Gold is an accent only:** no gold gradients (quote accent, 404, scroll bar) or gold-filled buttons; main buttons are
+  off-white and turn gold on hover. New `paper`/`ink` colour tokens for the coming cream chapter.
+- **Hero (style only, redesign later):** serif capitals like a film title card, last line italic in gold, plain off-white
+  button (the pointer light, lean and swell are kept), mono card captions. All other effects are unchanged.
+- `docs/TESTING.md` entry U14.
+
 ## 2026-10-13 — Hero cards follow the video shape; card count fits the sizes
 
 - Cards are wide, tall or square like their video (equal area for every shape). New project field **Preview loop shape** (`previewShape`); unset = detected from the clip's real size (`VideoLoop` `onSize`), cover pictures otherwise (wide by default).
