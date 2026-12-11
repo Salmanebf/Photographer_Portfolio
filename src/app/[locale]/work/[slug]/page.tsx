@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { getSiteSettings } from '@/shared/content/site-settings'
-import { getAllProjectSlugs, getProjectBySlug } from '@/features/films/data'
+import { getAllProjectSlugs, getProjectBySlug, getProjects } from '@/features/films/data'
+import { nextProject } from '@/features/films/next'
 import { siteConfig } from '@/lib/site.config'
 import Navigation from '@/shared/layout/navigation'
 import Footer from '@/shared/layout/footer'
@@ -64,8 +65,9 @@ export default async function WorkPage({
   if (!isLocale(locale)) notFound()
   setRequestLocale(locale)
 
-  const [project, settings] = await Promise.all([
+  const [project, projects, settings] = await Promise.all([
     getProjectBySlug(slug, locale),
+    getProjects(locale),
     getSiteSettings(locale),
   ])
 
@@ -77,7 +79,7 @@ export default async function WorkPage({
       <CustomCursor />
       <Navigation settings={settings} />
       <main id="main" className="flex-1">
-        <ProjectDetailPage project={project} />
+        <ProjectDetailPage project={project} next={nextProject(projects, project.slug)} />
       </main>
       <Footer settings={settings} />
     </div>

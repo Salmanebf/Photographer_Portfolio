@@ -71,6 +71,12 @@ export const baseDocuments = () => [
     shortDescription: { en: 'Short English description.', fr: 'Courte description française.' },
     fullDescription: { en: 'Long English description.', fr: 'Longue description française.' },
     awards: ['Mock Prize 2025'],
+    commission: {
+      client: 'Mock Client',
+      brief: { en: 'Mock brief (CMS).', fr: 'Demande fictive (CMS).' },
+      approach: { en: 'Mock approach, English only.' },
+      result: { en: 'Mock result (CMS).', fr: 'Résultat fictif (CMS).' },
+    },
     credits: [{ role: { en: 'Director', fr: 'Réalisation' }, name: 'Alex Rivera' }],
     tags: ['mock'],
     image: image('image-craftsman'),

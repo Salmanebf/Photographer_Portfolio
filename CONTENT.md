@@ -106,7 +106,19 @@ site falls back to `site.config.ts` / `data.ts`.
   Names of people, URLs and numbers are not translated.
 - **Documentary Projects** — title, slug, cover image, trailer/video
   (`bunny:<id>` or a YouTube/Vimeo/MP4 URL), a short silent *preview loop* for
-  the card, awards, credits, gallery, tags.
+  the card, selections & awards, credits, gallery, tags. How each one shows on the site:
+  - **Subtitle / Tagline** is the film's one-line *logline*: it appears under the title in the films list and on the film page.
+  - **Credits**: put **your own role first** (e.g. *Director & cinematographer*) — it is shown in the film's credit line
+    (year · runtime · place · your role).
+  - **Trailer / Video** plays in the wide cinema frame at the top of the film page. With no video yet, the cover
+    picture shows there with a "Trailer coming soon" note.
+  - **Gallery** pictures appear as *Stills* (the first one wide). The cover is not repeated there.
+  - **Selections & awards**: only **real** festival selections or awards (e.g. *Official Selection — FIPADOC 2026*).
+    Leave it empty if there are none — the section is then simply not shown.
+  - **Commission story** (only for films made for a client — leave it closed for your own films): *Client* (optional),
+    *The brief* (what they asked for), *The approach* (how you made it), *The result* (what came of it). The film is then
+    labelled *Commissioned film* and the three parts appear under the story. Any part left empty is not shown.
+  - The end of every film page suggests the **next film** in your list order.
   The *Category* is picked from a list and is translated automatically.
   See **Adding videos** below. (Each project gets a public page in every language:
   `/en/work/<slug>` and `/fr/work/<slug>`; the slug is built from the English title.)

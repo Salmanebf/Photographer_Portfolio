@@ -115,9 +115,25 @@ export const project = defineType({
     }),
     defineField({
       name: 'awards',
-      title: 'Awards',
+      title: 'Selections & awards',
       type: 'array',
       of: [{ type: 'string' }],
+      description:
+        'Only real festival selections or awards, e.g. "Official Selection — FIPADOC 2026". Leave empty if none: the section is then hidden.',
+    }),
+    defineField({
+      name: 'commission',
+      title: 'Commission story (only for commissioned films)',
+      type: 'object',
+      description:
+        'For a film made for a client: what they asked for, how you approached it, what came of it. Leave empty for your own films.',
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        { name: 'client', title: 'Client (optional)', type: 'string' },
+        { name: 'brief', title: 'The brief — what the client asked for', type: 'localeText' },
+        { name: 'approach', title: 'The approach — how you made it', type: 'localeText' },
+        { name: 'result', title: 'The result — what came of it', type: 'localeText' },
+      ],
     }),
     defineField({
       name: 'credits',

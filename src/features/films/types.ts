@@ -1,5 +1,13 @@
 export type PreviewShape = 'landscape' | 'portrait' | 'square'
 
+/** For a commissioned film: what the client asked for, how it was approached, what came of it. Empty parts are not shown. */
+export interface CommissionStory {
+  client?: string
+  brief: string
+  approach: string
+  result: string
+}
+
 export interface DocumentaryProject {
   id: string
   slug: string
@@ -13,7 +21,9 @@ export interface DocumentaryProject {
   location: string
   shortDescription: string
   fullDescription: string
+  /** Real festival selections and awards only (shown as "Selections"; hidden when empty) */
   awards: string[]
+  /** The first credit is the filmmaker's own role (shown in the film's credit line) */
   credits: { role: string; name: string }[]
   gallery: string[]
   tags: string[]
@@ -25,6 +35,8 @@ export interface DocumentaryProject {
   previewShape?: PreviewShape
   /** Optional flag for hero/featured display */
   featured?: boolean
+  /** Only for commissioned films */
+  commission?: CommissionStory
 }
 
 /** The translatable fields of a film (everything else is shared by all languages). */
@@ -40,5 +52,6 @@ export type ProjectTranslation = Partial<
     | 'awards'
     | 'credits'
     | 'tags'
+    | 'commission'
   >
 >

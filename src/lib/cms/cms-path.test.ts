@@ -84,6 +84,13 @@ describe('published content from the CMS', () => {
     expect(fr[0].title).toBe('Film fictif un')
     expect(fr[0].credits[0].role).toBe('Réalisation')
     expect(fr[1].title).toBe('Mock Film Two (English only)') // not translated → English
+    expect(fr[0].commission).toEqual({
+      client: 'Mock Client',
+      brief: 'Demande fictive (CMS).',
+      approach: 'Mock approach, English only.', // no French → English
+      result: 'Résultat fictif (CMS).',
+    })
+    expect(fr[1].commission).toBeUndefined() // not a commissioned film
     expect(await films.getAllProjectSlugs()).toEqual(['mock-film-one', 'mock-film-two'])
   })
 

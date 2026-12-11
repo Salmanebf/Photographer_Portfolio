@@ -4,7 +4,7 @@ This file is **for you (the client)**. Updates were built and tested by the deve
 later — so every update below says (1) what changed, (2) what was already verified and how, (3) exact steps for you,
 and (4) what could **not** be tested. It is updated with every phase / update (newest first).
 
-Last updated: 2026-12-11 (redesign step 1: type and colour) · Branch: `claude/laughing-heisenberg-ri2u0g`
+Last updated: 2026-12-11 (redesign step 2: films list and film page) · Branch: `claude/laughing-heisenberg-ri2u0g`
 
 **Legend:** ✅ verified by the developer (evidence given) · 🧪 you test (steps given) · ⚠️ **not tested — focus here**
 
@@ -20,7 +20,7 @@ Needs Node 22 and Git. No accounts needed.
 git clone https://github.com/Salmanebf/Photographer_Portfolio && cd Photographer_Portfolio
 git checkout claude/laughing-heisenberg-ri2u0g
 npm ci
-npm run lint && npm run typecheck && npm test      # expect: all pass (209 tests; 5 are skipped without TEST_DATABASE_URL)
+npm run lint && npm run typecheck && npm test      # expect: all pass (214 tests; 5 are skipped without TEST_DATABASE_URL)
 npm run dev                                         # open http://localhost:3000
 ```
 
@@ -57,6 +57,7 @@ Everything the developer could **not** check. Tick them off as you verify; tell 
 | 🟡 | Windows/macOS local dev (in-process Postgres) | Tested on Linux only | U4 · step 1 |
 | 🔴 | **The real Studio inside the new `/admin/studio` box** (menu above it, popups/dialogs, phone), and returning to the same document after sign-in | No Sanity project; only the box geometry was checked | U11 |
 | 🔴 | **Owner area on the real HTTPS site**: sign-in with `ADMIN_PASSWORD`, `Secure` cookie, Preview URLs, locked when the variable is missing; the real Studio after sign-in | Nothing deployed; tested on a local built server | U10 |
+| 🟠 | **Films list + film page (U15)** with your real films: real preview loops and trailers (Bunny), the *Commission story* and *Selections & awards* fields in real Sanity, Safari/iPhone/Firefox, a real phone with several clips | Tested in headless Chromium with placeholder films, the fake CMS and a generated test clip | U15 |
 | 🟠 | **New fonts and gold accents (U14)** on Safari / iPhone / Firefox and a real phone; how the serif hero headline looks to you; font loading on a slow connection | Checked only in headless Chromium (desktop 1440 px, phone 390 px) | U14 |
 | 🟠 | **Hero round 1 + 1b (U12, U13)**: whether the ring motion/flip/sizes/"fullness" are what you want with your real wide/tall videos; six-to-eight clips at once on a real phone; Safari/iPhone/Firefox 3D flips + blur; real Bunny clips; the Hero fields and *Preview loop shape* in real Sanity | Judged from screenshots/numbers in headless Chromium with local test clips | U12, U13 |
 | 🟠 | **Lighthouse LCP ≤ 2.5 s** (lab: 3.8 s; real browser 0.2 s; the lab gives ~3.5 s even on a plain page) | Cause is site-wide in the simulation; not yet investigated | U9 |
@@ -66,6 +67,60 @@ Everything the developer could **not** check. Tick them off as you verify; tell 
 
 Neon (database) · Sanity (CMS) · Bunny (video) · Vercel (hosting). All have free tiers/trials; the step-by-step guide to create them and
 plug them in is [`SERVICES-SETUP.md`](./SERVICES-SETUP.md) (more detail in [`DEPLOYMENT.md`](./DEPLOYMENT.md) and [`PERFORMANCE.md`](./PERFORMANCE.md)).
+
+---
+
+## U15 · 2026-12-11 — Redesign step 2: films list with a "now showing" frame, "screening room" film page, commission story
+
+**What changed**
+- **Films list (home, *Projects*):** each film is a row — big serif title and a credit line *year · runtime · place · your role*.
+  Beside the list, a **"now showing" frame** in the wide cinema shape (2.39:1) always shows a film: the first one when the
+  page opens, then whichever you hover or reach with the keyboard (it stays on the last one, it never goes empty). Its silent
+  preview loop plays there, with the logline and *Watch the film*. The old empty "Hover any film to preview" box is gone.
+- **Phones and tablets:** each film appears in the wide frame with its number, category, title, logline and credit line; its
+  preview loop plays silently while it is on screen (never more than 3 clips at once).
+- **Film page ("screening room"):** the film comes first, in the cinema frame (16:9 on phones so it stays watchable), which opens
+  like a letterbox. If a film has no video yet, its cover shows with **"Trailer coming soon"**. Then: category (and
+  *Commissioned film* for client films), title, logline, credit line; **The story**; for client films the **commission story**
+  — *The brief* → *The approach* → *The result*; **Stills** (first one wide; the cover is not repeated); credits; **Selections**
+  (only when real); topics; **Commission a film like this**; and at the end the **next film**.
+- **New in the Studio** (Documentary Project): **Commission story** (Client, The brief, The approach, The result — one box per
+  language) and **Selections & awards** (renamed from *Awards*: only real ones). See `CONTENT.md`.
+- **Placeholder films no longer show invented prizes** (Sundance, IDFA… were fake). *Urban Roots* now carries an example
+  commission story so you can see the layout.
+
+**What the developer verified, and how**
+| Check | Result |
+|---|---|
+| New unit tests first (watched them fail): commission story — translation with English fallback, absent when empty, partly filled; next film — wraps to the first, none when alone | pass |
+| CMS path through the fake Sanity API (`npm run cms:mock`): the commission story arrives in French with English fallback for a missing part; a film without one has none | pass |
+| `npm run lint`, `npm run typecheck`, `npm test` (214 passed, 5 skipped), `npm run build` | pass |
+| Headless Chromium, 1440 px and 390 px, placeholder content: list, hover, mouse leaving (frame keeps the film), *The Last Craftsman* and *Urban Roots* in EN and FR, full scroll | as described above, no console errors |
+| Headless Chromium against the fake CMS with a generated 4-second test clip: desktop — hovering the first film plays its clip in the frame; phone — the clip of the film on screen plays, the others stay still | pass (`paused: false`, time advancing) |
+| Fake-CMS film page in French: *Film de commande · Client: Mock Client*, brief/approach/result, *Sélections: Mock Prize 2025*, *Film suivant*; second film: no commission block, no selections, *Trailer coming soon* | pass |
+
+**How you test it (15 minutes)**
+1. `npm run dev`, open `http://localhost:3000/en`, scroll to **Projects**.
+2. **Desktop:** the frame on the right shows *The Last Craftsman* without hovering. Hover *Beneath the Ice* → the frame wipes to
+   it, the counter says *03 / 06*. Move the mouse away → it **stays** on *Beneath the Ice*. Press **Tab** through the films → the frame follows the keyboard.
+3. Click **Watch the film** → the film page opens with the picture in a wide frame that opens like a letterbox, and
+   **Trailer coming soon** in its corner (no placeholder film has a trailer).
+4. Scroll the film page: logline, credit line (*2024 · 78 min · Kyoto, Japan · Director & Cinematographer*), *The story*,
+   *Stills*, credits on the side, **no awards list**, the *Commission a film like this* button, and **Next film: Vanishing Voices** at the end.
+5. Open **Urban Roots** → labelled *Commissioned film · Social impact*, with *The brief / The approach / The result* under the story.
+6. Repeat 3–5 in **French** (`/fr/work/urban-roots` → *Film de commande*, *La demande / L'approche / Le résultat*).
+7. **Phone** (or a narrow window): each film is a wide picture with its title and credit line; the film page frame is 16:9.
+8. **With your own video** (optional): in Sanity, give a film a *Preview loop* and a *Trailer* → the loop plays in the frame on
+   hover (desktop) or while on screen (phone); the trailer plays on click in the film page frame.
+9. **In the Studio** (needs a Sanity project): open a film → *Selections & awards* and a collapsed *Commission story*; fill the
+   brief only → only *The brief* shows on the page; empty them all → the block disappears.
+
+**⚠️ Not tested by the developer**
+- **Real preview loops and trailers** (Bunny / YouTube / Vimeo) in the new frames — only a generated test clip, served locally.
+- **The new Studio fields in a real Sanity project** (only the fake API).
+- **Safari / iPhone / Firefox, a real phone** (several clips on one screen, battery, autoplay rules).
+- **Your judgement of the look** — the 2.39:1 shape crops your covers more than before; choose covers that work wide.
+- **Screen readers** on the "now showing" frame (it changes as you move through the list; it is not announced).
 
 ---
 

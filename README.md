@@ -47,13 +47,14 @@ Browser ─► Vercel (Next.js)
 
 ## Site structure
 
-**Live today** (home page, in order): Hero (orbit of project cards) · About · Awards ticker (hidden while empty) · Projects ·
-Services (what I offer) · Timeline · Reviews ("What Clients Say") · Contact · Footer, plus a detail page per project at
-`/<language>/work/<slug>` and the full process at `/<language>/timeline`. Every page exists in **English (`/en`) and French (`/fr`)**,
+**Live today** (home page, in order): Hero (orbit of project cards) · About · Awards ticker (hidden while empty) · Projects (film index + a
+"now showing" frame in the wide 2.39:1 cinema shape) ·
+Services (what I offer) · Timeline · Reviews ("What Clients Say") · Contact · Footer, plus a "screening room" page per film at
+`/<language>/work/<slug>` (player first in the cinema frame, logline and credit line, story, commission story for client films, stills,
+real selections only, next film) and the full process at `/<language>/timeline`. Every page exists in **English (`/en`) and French (`/fr`)**,
 with a language switcher in the header; the right-to-left layout for Arabic is prepared but Arabic is not enabled yet.
 
-**Next** (details in the roadmap and `.notes/design/redesign-research.md`): the redesign continues step by step — films list and
-a "screening room" film page, point of view instead of award numbers, three commission formats with a process and FAQ, real
+**Next** (details in the roadmap and `.notes/design/redesign-research.md`): the redesign continues step by step — point of view instead of award numbers, three commission formats with a process and FAQ, real
 testimonials and a better contact form, then a cinematic hero with the filmmaker's best shots — then launch (domain, analytics, backups).
 Later: a photo gallery page.
 
@@ -232,8 +233,10 @@ Reduced-motion / Data Saver / 2G visitors get the poster instead. Details, budge
 
 ### Data model
 
-`DocumentaryProject` (`src/features/films/types.ts`): `id, slug, title, subtitle, category (key), image, year, duration, location,
-shortDescription, fullDescription, awards[], credits[{role,name}], gallery[], tags[], video?, preview?, previewShape? (landscape | portrait | square), featured?`.
+`DocumentaryProject` (`src/features/films/types.ts`): `id, slug, title, subtitle (the logline), category (key), image, year, duration, location,
+shortDescription, fullDescription, awards[] (real selections only; shown as "Selections", hidden when empty), credits[{role,name}] (first = the
+filmmaker's role), gallery[], tags[], video?, preview?, previewShape? (landscape | portrait | square), featured?, commission? {client?, brief, approach, result}`
+(commissioned films only; per-language text; shown as brief → approach → result on the film page).
 The Sanity `project` type mirrors it, plus `order`; its text fields are per-language. `PhotoSeries`
 (`src/features/photography/types.ts`): `id, slug, title, description?, location, year, cover, photos[{src, width?, height?,
 alt, caption?}], relatedProject? (a film slug), featured?`. `SiteSettings` (`src/shared/content/types.ts`) also carries
