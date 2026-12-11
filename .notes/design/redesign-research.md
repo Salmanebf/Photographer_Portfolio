@@ -49,7 +49,7 @@ Nothing here is implemented yet.
 
 ## 2. Research — what the best film portfolios actually do
 
-Sources were fetched as page content (DOM/HTML), **not visually inspected** (no screenshots taken yet).
+Sources were fetched as page content (DOM/HTML); 9 were then checked visually from screenshots (see §4).
 
 | Site | Why it matters here |
 |---|---|
@@ -111,10 +111,45 @@ asked), with the honest structure of a commission studio.
 
 ---
 
+## 4. Visual check of the references (Apify screenshots, 1440 px, 2026-12-11)
+
+Files: `assets/refs-first-screens.jpg`, `assets/ref-votary.jpg`, `assets/ref-herenow.jpg`. Cipher, Depo Luxe and Worth It
+showed only their loaders (heavy JS), so they are not judged visually.
+
+- **oliverbernotat.de** — full-bleed footage, film titles as one centred sentence over it. Purest "work first".
+- **honest.fi** — film stills scattered at different sizes on black, one small serif sentence on top. Closest relative
+  of the orbit hero, and shows how it can feel cinematic: stills as *frames*, little text, no gloss.
+- **votaryfilms.com** — dark + cream chapters alternate; italic serif headlines ("Belief builds business."), gold only in
+  tiny labels; formats as a numbered list ("Seven ways to tell a story worth believing."). Very close to our direction.
+- **herenow.film** — near-black + one gold italic serif word ("known for."), grotesk text, prices in dark tiles
+  ("What we make, and what it costs"), FAQ, reviews with name + role.
+- **breakwaterstudios.com** — slate-blue field, one big serif line ("Made With Love"), very little else.
+- **fieldofvision.org** — mono wordmark and mono body text, footage carousel, plain "Shorts" grid.
+
+## 5. Type candidates (rendered on the site's colours: `assets/type-specimen.jpg`)
+
+All free on Google Fonts (loaded through `next/font`, so host-neutral), each with an Arabic match:
+
+| | Titles | Text | Credits | Arabic titles / text |
+|---|---|---|---|---|
+| A | Cormorant (roman + italic) | Inter Tight | IBM Plex Mono | Amiri / IBM Plex Sans Arabic |
+| B | IBM Plex Serif | IBM Plex Sans | IBM Plex Mono | Noto Naskh Arabic / IBM Plex Sans Arabic |
+| C | Instrument Serif | Instrument Sans | Geist Mono | Noto Naskh Arabic / Noto Sans Arabic |
+
 ## Decisions
 
-_(filled in after the grilling rounds)_
+| # | Decision | Reason |
+|---|---|---|
+| 1 | Direction = **"Screening room + practice"**: dark screening-room look over an honest commission-studio structure | Footage-first sites win on look; Votary/Here Now win on converting clients; only 4 films makes pure "screening room" thin |
+| 2 | **Keep the orbit hero**; redesign it later to be more cinematic, filled with the filmmaker's best shots | Client's choice; honest.fi shows a cinematic version of the idea is possible |
+| 3 | Remove every award/number block (stats, awards ticker, "Award-winning", film-page award lists); show "Selections" only when real | He has no awards; the layout must not depend on proof he doesn't have |
+| 4 | Services become three named formats: **Company story · Artist portrait · Family story** (who, length, what you get, example film) | These are the brief's buyers; named formats are how commission studios sell |
+| 5 | Each format can show a **"from" price** (editable, hideable); the form asks a budget range | Here Now / Votary publish prices; it filters leads |
+| 6 | Keep the warm near-black; **gold becomes a thin accent only** (no gradients, no glossy gold buttons) | Keeps the client's root colours, drops the cliché |
+| 7 | Three-font system: **serif titles + sans text + mono credits**, Arabic match required | Field of Vision / Votary / Here Now pattern; Arabic is planned |
+| 8 | Remove custom cursor, page-wide animated grain, scroll bar, magnetic button, marquee; edit-like motion (cuts, slow fades, video on hover); text never waits on an animation | Effects stack read as a template and hide the work |
 
 ## Left open
 
-_(filled in after the grilling rounds)_
+- Where the filmmaker is based, target markets, real footage, real name/copy — **after he provides the work**.
+- Orbit hero cinematic redesign — later round, with his best shots.
