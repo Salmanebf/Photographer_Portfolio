@@ -7,8 +7,14 @@ import type { Service } from './types'
 
 const SERVICES_QUERY = `*[_type == "service"] | order(coalesce(order, 0) asc){
   _id,
+  formatKey,
   title,
-  description
+  description,
+  audience,
+  length,
+  includes,
+  priceFrom,
+  "exampleProject": exampleProject->slug.current
 }`
 
 export const getServices = cache(async function getServices(locale: Locale): Promise<Service[]> {

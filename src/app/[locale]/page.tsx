@@ -62,11 +62,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             shape: p.previewShape,
           }))}
         />
+        <Portfolio projects={projects} />
         <About settings={settings} />
         <AwardsMarquee items={settings.recognitions} />
-        <Portfolio projects={projects} />
-        <Services services={services} />
-        <Timeline steps={settings.process} />
+        {/* The one cream "reading" chapter: what you can commission and how it works */}
+        <div id="commission" className="surface-paper">
+          <Services
+            services={services}
+            filmTitles={Object.fromEntries(projects.map((p) => [p.slug, p.title]))}
+          />
+          <Timeline steps={settings.process} faq={settings.faq} replyTime={settings.contact.responseTime} />
+        </div>
         <Testimonials testimonials={testimonials} />
         <Contact settings={settings} />
       </main>

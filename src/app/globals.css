@@ -6,8 +6,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter-tight);
+  --font-mono: var(--font-plex-mono);
+  --font-serif: var(--font-cormorant);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -54,6 +57,9 @@
   --ring: oklch(0.73 0.1 74);
   --gold: #c9a96e;
   --gold-foreground: oklch(0.07 0.004 55);
+  /* Warm cream "reading" surface and its text (one chapter per page, see the design notes) */
+  --paper: oklch(0.94 0.012 80);
+  --ink: oklch(0.17 0.008 55);
 }
 
 .dark {
@@ -77,6 +83,9 @@
   --ring: oklch(0.73 0.1 74);
   --gold: #c9a96e;
   --gold-foreground: oklch(0.07 0.004 55);
+  /* Warm cream "reading" surface and its text (one chapter per page, see the design notes) */
+  --paper: oklch(0.94 0.012 80);
+  --ink: oklch(0.17 0.008 55);
 }
 
 @layer base {
@@ -193,13 +202,32 @@ html, body { overflow-x: clip; }
 .stagger-children.revealed > *:nth-child(5) { transition-delay: 400ms; opacity: 1; transform: translateY(0); }
 .stagger-children.revealed > *:nth-child(6) { transition-delay: 500ms; opacity: 1; transform: translateY(0); }
 
-/* === UTILITY EFFECTS === */
-.text-gradient {
-  background: linear-gradient(135deg, #c9a96e 0%, #e8c97a 50%, #c9a96e 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* === CREAM READING CHAPTER === */
+/* A darker gold that stays readable on cream (follows the brand colour set in the Studio) */
+:root { --gold-ink: color-mix(in oklch, var(--gold) 58%, black); }
+/* Everything inside takes the cream colours: components keep using the same tokens */
+.surface-paper {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --muted-foreground: oklch(0.42 0.012 60);
+  --border: oklch(0.8 0.015 75);
+  --gold: var(--gold-ink);
+  background: var(--background);
+  color: var(--foreground);
 }
+
+/* === TYPE ROLES === */
+/* Titles: Cormorant, only at 32 px and up (thin when smaller) */
+.font-title {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+/* The one accented phrase in a title: italic, gold (gold is an accent, never a fill or gradient) */
+.title-accent { font-style: italic; color: var(--gold); }
+
+/* === UTILITY EFFECTS === */
 
 .section-divider {
   height: 1px;
@@ -255,7 +283,7 @@ html, body { overflow-x: clip; }
   top: 0;
   left: 0;
   height: 2px;
-  background: linear-gradient(90deg, #c9a96e, #e8c97a);
+  background: var(--gold);
   z-index: 9999;
   transform-origin: 0;
   transition: transform 0.1s linear;

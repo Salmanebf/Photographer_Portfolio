@@ -64,6 +64,10 @@ describe('published content from the CMS', () => {
     expect(fr.recognitions[1]).toBe('Mock Press — Featured') // no French → English
     expect(fr.process[0].title).toBe('Écouter')
     expect(fr.process[1].description).toBe('We film on location.') // no French → English
+    expect(fr.faq).toEqual([
+      { question: 'Question fictive ?', answer: 'Réponse fictive.' },
+      { question: 'English-only question?', answer: 'English-only answer.' }, // no French → English
+    ]) // a question without an answer is dropped
     expect(fr.seo.keywords).toEqual(['mot-clé cms', 'second keyword'])
     expect(fr.about.paragraphs).toEqual(['Paragraphe CMS un.', 'CMS paragraph two (English only).'])
   })
@@ -84,6 +88,13 @@ describe('published content from the CMS', () => {
     expect(fr[0].title).toBe('Film fictif un')
     expect(fr[0].credits[0].role).toBe('Réalisation')
     expect(fr[1].title).toBe('Mock Film Two (English only)') // not translated → English
+    expect(fr[0].commission).toEqual({
+      client: 'Mock Client',
+      brief: 'Demande fictive (CMS).',
+      approach: 'Mock approach, English only.', // no French → English
+      result: 'Résultat fictif (CMS).',
+    })
+    expect(fr[1].commission).toBeUndefined() // not a commissioned film
     expect(await films.getAllProjectSlugs()).toEqual(['mock-film-one', 'mock-film-two'])
   })
 
@@ -105,7 +116,17 @@ describe('published content from the CMS', () => {
 
   it('services and testimonials, including the linked film title in the right language', async () => {
     const { services, testimonials } = await load()
-    expect((await services.getServices('fr')).map((s) => s.title)).toEqual(['Service fictif un', 'Mock Service Two'])
+    const fmts = await services.getServices('fr')
+    expect(fmts.map((s) => s.title)).toEqual(['Service fictif un', 'Mock Service Two'])
+    expect(fmts[0]).toMatchObject({
+      key: 'artist',
+      audience: 'Public fictif',
+      length: '5–10 min', // no French → English
+      includes: ['Élément fictif un', 'Mock item two'],
+      priceFrom: 'À partir de 1 234 € (fictif)',
+      exampleProject: 'mock-film-one', // the reference is followed to the film's slug
+    })
+    expect(fmts[1]).toMatchObject({ key: 'other', priceFrom: '', includes: [], exampleProject: undefined })
     const [t] = await testimonials.getTestimonials('fr')
     expect(t).toMatchObject({ name: 'Mock Person', role: 'Rôle fictif', content: 'Un mot gentil fictif.', project: 'Film fictif un' })
   })
@@ -163,17 +184,19 @@ describe('when the CMS misbehaves, the site still renders', () => {
     const { films, photos, services, testimonials, settings } = await load()
     expect((await films.getProjects('en')).length).toBe(6)
     expect((await photos.getPhotoSeries('en')).map((s) => s.slug)).toEqual(['behind-the-scenes', 'arctic-light'])
-    expect((await services.getServices('en')).length).toBe(4)
-    expect((await testimonials.getTestimonials('en')).length).toBe(4)
-    expect((await settings.getSiteSettings('en')).recognitions.length).toBeGreaterThan(0)
+    expect((await services.getServices('en')).length).toBe(3) // the three formats
+    expect((await testimonials.getTestimonials('en')).length).toBe(0) // no invented testimonials: the section stays hidden
+    expect((await settings.getSiteSettings('en')).recognitions).toEqual([]) // no invented awards: the band stays hidden
+    expect((await settings.getSiteSettings('en')).faq.length).toBeGreaterThan(0)
   })
 
-  it('an editor who empties "Awards & Press" hides the band; clearing the steps keeps the placeholders', async () => {
-    const docs = baseDocuments().map((d: { _id: string }) => (d._id === 'siteSettings' ? { ...d, recognitions: [], processSteps: [] } : d))
+  it('an editor who empties "Selections & Press" or the FAQ hides them; clearing the steps keeps the placeholders', async () => {
+    const docs = baseDocuments().map((d: { _id: string }) => (d._id === 'siteSettings' ? { ...d, recognitions: [], processSteps: [], faq: [] } : d))
     mock.setDocuments(docs)
     const { settings } = await load()
     const s = await settings.getSiteSettings('en')
     expect(s.recognitions).toEqual([])
-    expect(s.process).toHaveLength(4) // placeholder steps are kept so the section never looks broken
+    expect(s.process).toHaveLength(5) // placeholder steps are kept so the section never looks broken
+    expect(s.faq).toEqual([]) // an emptied FAQ is hidden
   })
 })

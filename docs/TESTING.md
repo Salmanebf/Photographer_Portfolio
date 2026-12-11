@@ -4,7 +4,7 @@ This file is **for you (the client)**. Updates were built and tested by the deve
 later — so every update below says (1) what changed, (2) what was already verified and how, (3) exact steps for you,
 and (4) what could **not** be tested. It is updated with every phase / update (newest first).
 
-Last updated: 2026-10-13 (hero round 1b) · Branch: `claude/great-faraday-0gulud`
+Last updated: 2026-12-11 (redesign steps 3–4: point of view, formats, commission chapter, testimonials, contact form) · Branch: `claude/laughing-heisenberg-ri2u0g`
 
 **Legend:** ✅ verified by the developer (evidence given) · 🧪 you test (steps given) · ⚠️ **not tested — focus here**
 
@@ -18,9 +18,9 @@ Needs Node 22 and Git. No accounts needed.
 
 ```bash
 git clone https://github.com/Salmanebf/Photographer_Portfolio && cd Photographer_Portfolio
-git checkout claude/great-faraday-0gulud
+git checkout claude/laughing-heisenberg-ri2u0g
 npm ci
-npm run lint && npm run typecheck && npm test      # expect: all pass (209 tests; 5 are skipped without TEST_DATABASE_URL)
+npm run lint && npm run typecheck && npm test      # expect: all pass (228 tests; 5 are skipped without TEST_DATABASE_URL)
 npm run dev                                         # open http://localhost:3000
 ```
 
@@ -57,6 +57,10 @@ Everything the developer could **not** check. Tick them off as you verify; tell 
 | 🟡 | Windows/macOS local dev (in-process Postgres) | Tested on Linux only | U4 · step 1 |
 | 🔴 | **The real Studio inside the new `/admin/studio` box** (menu above it, popups/dialogs, phone), and returning to the same document after sign-in | No Sanity project; only the box geometry was checked | U11 |
 | 🔴 | **Owner area on the real HTTPS site**: sign-in with `ADMIN_PASSWORD`, `Secure` cookie, Preview URLs, locked when the variable is missing; the real Studio after sign-in | Nothing deployed; tested on a local built server | U10 |
+| 🔴 | **Your real offer (U16)**: the placeholder process steps, FAQ answers (proposal within a week, two rounds of changes, ownership, travel) and format lengths/contents are examples — confirm or change them; set your **"from" prices** (currency for your market) or leave them empty | Only you know your terms and prices | U16 · step 9 |
+| 🟠 | **Steps 3–4 in real Sanity (U16)**: the *Formats*, *FAQ*, *Selections & Press* and *Testimonials* editors; Safari/iPhone/Firefox; the contact email (Resend) showing format/timing/budget | Tested with the fake CMS, headless Chromium and a local Postgres 16 only | U16 |
+| 🟠 | **Films list + film page (U15)** with your real films: real preview loops and trailers (Bunny), the *Commission story* and *Selections & awards* fields in real Sanity, Safari/iPhone/Firefox, a real phone with several clips | Tested in headless Chromium with placeholder films, the fake CMS and a generated test clip | U15 |
+| 🟠 | **New fonts and gold accents (U14)** on Safari / iPhone / Firefox and a real phone; how the serif hero headline looks to you; font loading on a slow connection | Checked only in headless Chromium (desktop 1440 px, phone 390 px) | U14 |
 | 🟠 | **Hero round 1 + 1b (U12, U13)**: whether the ring motion/flip/sizes/"fullness" are what you want with your real wide/tall videos; six-to-eight clips at once on a real phone; Safari/iPhone/Firefox 3D flips + blur; real Bunny clips; the Hero fields and *Preview loop shape* in real Sanity | Judged from screenshots/numbers in headless Chromium with local test clips | U12, U13 |
 | 🟠 | **Lighthouse LCP ≤ 2.5 s** (lab: 3.8 s; real browser 0.2 s; the lab gives ~3.5 s even on a plain page) | Cause is site-wide in the simulation; not yet investigated | U9 |
 | 🟡 | Database rate limit on real serverless instances + Neon cold start; email from your own domain (`CONTACT_FROM_EMAIL`) | No Neon / Vercel / Resend accounts | U9 · steps 10–11 |
@@ -65,6 +69,157 @@ Everything the developer could **not** check. Tick them off as you verify; tell 
 
 Neon (database) · Sanity (CMS) · Bunny (video) · Vercel (hosting). All have free tiers/trials; the step-by-step guide to create them and
 plug them in is [`SERVICES-SETUP.md`](./SERVICES-SETUP.md) (more detail in [`DEPLOYMENT.md`](./DEPLOYMENT.md) and [`PERFORMANCE.md`](./PERFORMANCE.md)).
+
+---
+
+## U16 · 2026-12-11 — Redesign steps 3–4: point of view, formats, "how a commission works", real testimonials, new contact form
+
+**What changed**
+- **Home order and menu:** Films → Point of view → *Commission* (cream chapter) → Voices → Contact. The menu is now
+  **Films · About · Commission · Contact** (French: Films · À propos · Commande · Contact).
+- **Point of view** (was "About"): your quote, portrait, paragraphs, a *How I film* line and *See the films*. **The fake numbers are
+  gone** (18+ documentaries, 34+ awards, 25+ countries, 12+ years badge) — removed from the Studio too. "Award-winning" is gone from
+  the footer and the Google description. The awards band is empty in the placeholders, so it is hidden.
+- **Formats** (cream chapter, *Commission a film*): **Company story · Artist portrait · Family story**, each with *For*, *Length*,
+  *You get*, an optional **Price** and an example film. **Start with this format** scrolls to the contact form with that choice already made.
+- **How a commission works** (same cream chapter): five steps side by side, the **reply time** (from your *Response time*), and
+  **Questions clients ask** (open/close). The page `/timeline` is now titled *How a commission works* and shows the questions too.
+- **Voices:** **real testimonials only.** The invented quotes were removed, so the section is hidden until you add real ones in the
+  Studio. With one quote it is large; with several, all are visible (no slideshow).
+- **Contact form:** *What kind of film?* (required — a clear message appears if it is skipped), *When do you need it?* and *Budget*
+  (optional), name, email, *Your story*. In your inbox and email each message shows **format / timing / budget**, and the format is its subject.
+- **In the Studio:** *Formats (what you offer)* (new fields), *Site Settings → How a commission works* (steps + **FAQ**),
+  *Selections & Press* (real ones only). See `CONTENT.md`.
+
+**What the developer verified, and how**
+| Check | Result |
+|---|---|
+| New tests first: formats model (translation, fallback, defaults, placeholders), FAQ (translation, empty answers dropped, empty list hides), "start with this format" (event + scroll), section render (formats with/without price and example film, reply time, FAQ) | pass |
+| Fake Sanity API: formats with price and example film in French, FAQ with English fallback (a question without an answer is not shown), a real-looking testimonial, the selections band | shown as expected (screenshots) |
+| `npm run lint`, `npm run typecheck`, `npm test` — **228 passed with a real PostgreSQL 16** (`TEST_DATABASE_URL`), 223 + 5 skipped without | pass |
+| `npm run build`, then the **built site with `DATABASE_URL` → a local PostgreSQL 16**, headless Chromium at 1440 px and 390 px, EN and FR: section order, menu, no fake numbers/awards/testimonials, FAQ opens, *Start with this format* → form pre-selected and in view, sending without a format → message, real send → **201**, form resets, keyboard picks a choice; the rows in Postgres hold `format / timing / budget` | pass, no console errors |
+| Owner inbox (`/admin/messages`, dev) lists the messages with *format*, *timing*, *budget* | pass |
+| Reduced motion: the formats and steps are fully visible (no waiting for animations) | pass |
+| Contrast on the cream chapter (measured in the browser): gold labels 6.6:1, grey text 7.1:1, body 16:1 | WCAG AA pass |
+
+**How you test it (15 minutes)**
+1. `npm run dev`, open `http://localhost:3000/en`. Menu: **Films · About · Commission · Contact**; click each → the page scrolls there.
+2. **Point of view**: no numbers (no 18+, 34+, years badge), no awards ticker under it.
+3. **Commission** (the cream part): three formats with *For / Length / You get*; no price (none set yet). Click **Start with this format**
+   under *Artist portrait* → the page scrolls to Contact with **An artist portrait** selected.
+4. Under the formats: five steps, **Reply time — Within 24 hours**, and the questions; click one → it opens.
+5. **Voices**: there is no testimonials section (none are real yet). Contact form: press **Send** without choosing a film type → a
+   message asks you to choose. Choose one, fill name/email/story (wait a few seconds) → *Message sent*.
+6. Open `/admin/messages` → the message shows *format*, *timing*, *budget*.
+7. Open `/en/timeline` → *How a commission works* with the questions. Repeat 1–5 in **French** and on your **phone**.
+8. **With content** (no account needed): run `npm run cms:mock` and the command it prints → a price on the first format, its example
+   film link, French FAQ, a testimonial, a selections band.
+9. **Your real offer:** read the placeholder steps, questions and formats (`src/lib/site.config.ts`, `src/features/services/content/`,
+   or the Studio once connected) and change anything that is not how you work; add your prices if you want them shown.
+
+**⚠️ Not tested by the developer**
+- **Your terms and prices** — the steps/FAQ/format texts are examples.
+- **Real Sanity** (the new editors), **Resend** email with the new answers, **Safari / iPhone / Firefox**, a real phone.
+- **The look of Voices with your real quotes** (tested with one mock quote only).
+- **French wording** of the new texts (draft, to be reviewed by a native speaker).
+
+---
+
+## U15 · 2026-12-11 — Redesign step 2: films list with a "now showing" frame, "screening room" film page, commission story
+
+**What changed**
+- **Films list (home, *Projects*):** each film is a row — big serif title and a credit line *year · runtime · place · your role*.
+  Beside the list, a **"now showing" frame** in the wide cinema shape (2.39:1) always shows a film: the first one when the
+  page opens, then whichever you hover or reach with the keyboard (it stays on the last one, it never goes empty). Its silent
+  preview loop plays there, with the logline and *Watch the film*. The old empty "Hover any film to preview" box is gone.
+- **Phones and tablets:** each film appears in the wide frame with its number, category, title, logline and credit line; its
+  preview loop plays silently while it is on screen (never more than 3 clips at once).
+- **Film page ("screening room"):** the film comes first, in the cinema frame (16:9 on phones so it stays watchable), which opens
+  like a letterbox. If a film has no video yet, its cover shows with **"Trailer coming soon"**. Then: category (and
+  *Commissioned film* for client films), title, logline, credit line; **The story**; for client films the **commission story**
+  — *The brief* → *The approach* → *The result*; **Stills** (first one wide; the cover is not repeated); credits; **Selections**
+  (only when real); topics; **Commission a film like this**; and at the end the **next film**.
+- **New in the Studio** (Documentary Project): **Commission story** (Client, The brief, The approach, The result — one box per
+  language) and **Selections & awards** (renamed from *Awards*: only real ones). See `CONTENT.md`.
+- **Placeholder films no longer show invented prizes** (Sundance, IDFA… were fake). *Urban Roots* now carries an example
+  commission story so you can see the layout.
+
+**What the developer verified, and how**
+| Check | Result |
+|---|---|
+| New unit tests first (watched them fail): commission story — translation with English fallback, absent when empty, partly filled; next film — wraps to the first, none when alone | pass |
+| CMS path through the fake Sanity API (`npm run cms:mock`): the commission story arrives in French with English fallback for a missing part; a film without one has none | pass |
+| `npm run lint`, `npm run typecheck`, `npm test` (214 passed, 5 skipped), `npm run build` | pass |
+| Headless Chromium, 1440 px and 390 px, placeholder content: list, hover, mouse leaving (frame keeps the film), *The Last Craftsman* and *Urban Roots* in EN and FR, full scroll | as described above, no console errors |
+| Headless Chromium against the fake CMS with a generated 4-second test clip: desktop — hovering the first film plays its clip in the frame; phone — the clip of the film on screen plays, the others stay still | pass (`paused: false`, time advancing) |
+| Fake-CMS film page in French: *Film de commande · Client: Mock Client*, brief/approach/result, *Sélections: Mock Prize 2025*, *Film suivant*; second film: no commission block, no selections, *Trailer coming soon* | pass |
+
+**How you test it (15 minutes)**
+1. `npm run dev`, open `http://localhost:3000/en`, scroll to **Projects**.
+2. **Desktop:** the frame on the right shows *The Last Craftsman* without hovering. Hover *Beneath the Ice* → the frame wipes to
+   it, the counter says *03 / 06*. Move the mouse away → it **stays** on *Beneath the Ice*. Press **Tab** through the films → the frame follows the keyboard.
+3. Click **Watch the film** → the film page opens with the picture in a wide frame that opens like a letterbox, and
+   **Trailer coming soon** in its corner (no placeholder film has a trailer).
+4. Scroll the film page: logline, credit line (*2024 · 78 min · Kyoto, Japan · Director & Cinematographer*), *The story*,
+   *Stills*, credits on the side, **no awards list**, the *Commission a film like this* button, and **Next film: Vanishing Voices** at the end.
+5. Open **Urban Roots** → labelled *Commissioned film · Social impact*, with *The brief / The approach / The result* under the story.
+6. Repeat 3–5 in **French** (`/fr/work/urban-roots` → *Film de commande*, *La demande / L'approche / Le résultat*).
+7. **Phone** (or a narrow window): each film is a wide picture with its title and credit line; the film page frame is 16:9.
+8. **With your own video** (optional): in Sanity, give a film a *Preview loop* and a *Trailer* → the loop plays in the frame on
+   hover (desktop) or while on screen (phone); the trailer plays on click in the film page frame.
+9. **In the Studio** (needs a Sanity project): open a film → *Selections & awards* and a collapsed *Commission story*; fill the
+   brief only → only *The brief* shows on the page; empty them all → the block disappears.
+
+**⚠️ Not tested by the developer**
+- **Real preview loops and trailers** (Bunny / YouTube / Vimeo) in the new frames — only a generated test clip, served locally.
+- **The new Studio fields in a real Sanity project** (only the fake API).
+- **Safari / iPhone / Firefox, a real phone** (several clips on one screen, battery, autoplay rules).
+- **Your judgement of the look** — the 2.39:1 shape crops your covers more than before; choose covers that work wide.
+- **Screen readers** on the "now showing" frame (it changes as you move through the list; it is not announced).
+
+---
+
+## U14 · 2026-12-11 — Redesign step 1: new fonts, gold as an accent, hero restyled (no structural change)
+
+**What changed**
+- The redesign plan is agreed — read `.notes/design/redesign-research.md` (review, research, the 17 decisions, what is left open).
+- **Fonts:** titles are now **Cormorant** (a classic serif, used only at 32 px and up), text is **Inter Tight**, and small
+  labels, credits and the menu are **IBM Plex Mono**. The old fonts (Geist, Archivo) are gone.
+- **Bug fixed on the way:** the body font was never applied before — the site was showing your computer's default font.
+- **Gold is now an accent only:** no gold gradients and no gold-filled buttons. Main buttons (*Send message*,
+  *Discuss this project*, the menu button on phones) are off-white and turn gold on hover.
+- **Hero (style only — the real redesign comes later with the filmmaker's shots):** the headline is set in serif capitals
+  like a film title card with the last line in gold italic; the button is a plain off-white pill (it still leans toward the
+  pointer and swells); card captions are in the mono font.
+- **All effects are kept:** custom cursor, film grain, scroll bar, magnetic button, scroll reveals, marquee.
+
+**What the developer verified, and how**
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (209 passed, 5 skipped without a test database), `npm run build` | pass |
+| Dev server and production server (`npm start`) in headless Chromium at 1440 px and 390 px: home (every section), film page, `/fr/timeline`, 404, `/admin/login` | pages render, no console errors (only the expected 404 status on the 404 page) |
+| Fonts actually used (read from the browser): Cormorant, Inter Tight, IBM Plex Mono loaded; titles computed as Cormorant, body text as Inter Tight | pass |
+| French accents in Cormorant (`/fr/timeline`: "Comment naît un projet", "Découverte", "Étape") | render correctly |
+| Screenshots compared before/after for every home section, desktop and phone | headings serif, labels mono, no gold gradients or gold-filled buttons left on public pages |
+
+**How you test it (10 minutes)**
+1. `npm run dev`, open `http://localhost:3000/en`.
+2. **Hero:** headline in serif capitals, last line ("WORDS") in gold italic; the button "ADD YOUR IDEA" is off-white,
+   leans toward your mouse and swells as you approach. Expected: no metallic gradient on the headline, no glossy gold.
+3. **Scroll the page:** every section title is serif; the small labels above them, the film credits (place · year ·
+   minutes), the menu and EN/FR are in the typewriter-style font. The quote in *About* ends in gold italic.
+4. **Buttons:** *Send message* (contact) and *Discuss this project* (open a film) are off-white and turn gold on hover.
+5. **Effects still there:** the custom cursor, the moving grain, the thin progress bar at the top (now plain gold), the magnetic button.
+6. Repeat 2–4 in **French** (`/fr`) and on your **phone** (or a narrow browser window): no text cut off, accents correct.
+7. Open a wrong address (e.g. `/en/xyz`) → the 404 title is serif.
+
+**⚠️ Not tested by the developer**
+- **Safari / iPhone / Firefox and a real phone** (only headless Chromium here).
+- **How the new look feels to you** — the plan's choices, judged from screenshots only.
+- **Fonts on a slow connection** (the serif swaps in after the fallback; check the headline does not jump much).
+- **Lighthouse LCP** with the new fonts (not re-measured; the LCP issue is already on the launch list).
+- **The Sanity Studio** look: the owner pages now also load the new fonts; the Studio itself keeps its own fonts (no Sanity project to check).
+- Not changed yet (later steps): the award numbers/ticker, services, menu items and hero layout still show the old placeholder structure.
 
 ---
 

@@ -1,53 +1,105 @@
 'use client'
 
-import { useScrollReveal } from '@/shared/hooks/use-scroll-effects'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/routing'
+import { useScrollReveal } from '@/shared/hooks/use-scroll-effects'
+import { requestContact } from '@/shared/lib/contact-intent'
 import SectionHeading from '@/shared/ui/section-heading'
+import type { Service } from './types'
 
 interface ServicesProps {
-  services: { title: string; description: string }[]
+  services: Service[]
+  /** Film titles by slug, to name each format's example film (the page passes them in) */
+  filmTitles?: Record<string, string>
 }
 
-export default function Services({ services }: ServicesProps) {
+/** "Commission a film": the formats on offer, each with who it is for, length, what you get and an optional price. */
+export default function Services({ services, filmTitles = {} }: ServicesProps) {
   const t = useTranslations('services')
-  const { ref: servicesRef, isRevealed: servicesRevealed } = useScrollReveal(0.1)
+  const { ref, isRevealed } = useScrollReveal(0.1)
+  if (services.length === 0) return null
 
   return (
-    <section id="services" className="py-24 sm:py-36 relative">
+    <section id="services" className="pt-24 sm:pt-32 pb-12 relative">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <SectionHeading
-          label={t('label')}
-          title={t('title')}
-          description={t('description')}
-        />
+        <SectionHeading label={t('label')} title={t('title')} description={t('description')} align="left" />
 
         <div
-          ref={servicesRef}
-          className={`stagger-children ${servicesRevealed ? 'revealed' : ''}`}
+          ref={ref}
+          className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 stagger-children ${
+            isRevealed ? 'revealed' : ''
+          }`}
         >
-          {services.map((service, i) => (
-            <div
-              key={service.title}
-              className="group grid grid-cols-[60px_1fr_auto] sm:grid-cols-[80px_1fr_auto] gap-6 sm:gap-10 py-8 sm:py-10 border-b border-border/40 hover:border-gold/30 transition-colors duration-500"
-            >
-              <div className="text-3xl sm:text-4xl font-bold text-gold/20 group-hover:text-gold/50 transition-colors duration-500 leading-none tabular-nums">
-                {String(i + 1).padStart(2, '0')}
-              </div>
-              <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-2 group-hover:text-gold transition-colors duration-400">
-                  {service.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">
-                  {service.description}
-                </p>
-              </div>
-              <div className="hidden sm:flex items-center">
-                <div className="w-6 h-px bg-border group-hover:w-12 group-hover:bg-gold transition-all duration-500" />
-              </div>
-            </div>
-          ))}
-        </div>
+          {services.map((format, i) => {
+            const example = format.exampleProject ? filmTitles[format.exampleProject] : undefined
+            return (
+              <article key={`${format.key}-${i}`} className="group border border-border/70 p-7 sm:p-9 flex flex-col">
+                <span className="font-mono text-[11px] tracking-[0.16em] text-gold tabular-nums">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="font-title text-[2.5rem] text-foreground mt-4 mb-4">{format.title}</h3>
+                <p className="text-foreground/85 leading-relaxed mb-8">{format.description}</p>
 
+                <dl className="space-y-5 text-sm mb-8">
+                  {format.audience && (
+                    <div>
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-1">{t('for')}</dt>
+                      <dd className="text-foreground">{format.audience}</dd>
+                    </div>
+                  )}
+                  {format.length && (
+                    <div>
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-1">{t('length')}</dt>
+                      <dd className="text-foreground">{format.length}</dd>
+                    </div>
+                  )}
+                  {format.includes.length > 0 && (
+                    <div>
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-1">{t('includes')}</dt>
+                      <dd>
+                        <ul className="space-y-1.5 text-foreground">
+                          {format.includes.map((item) => (
+                            <li key={item} className="flex gap-2.5">
+                              <span className="mt-[0.6em] size-1 shrink-0 rounded-full bg-gold" aria-hidden="true" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </div>
+                  )}
+                  {format.priceFrom && (
+                    <div>
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-1">{t('from')}</dt>
+                      <dd className="font-title text-3xl text-foreground">{format.priceFrom}</dd>
+                    </div>
+                  )}
+                </dl>
+
+                <div className="mt-auto space-y-4">
+                  {example && format.exampleProject && (
+                    <Link
+                      href={`/work/${format.exampleProject}`}
+                      className="font-mono inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-gold hover:underline underline-offset-4"
+                    >
+                      {t('example', { title: example })}
+                      <ArrowUpRight size={14} className="rtl:-scale-x-100" />
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => requestContact(format.key)}
+                    className="font-mono group/btn flex w-full items-center justify-center gap-2 px-6 py-4 bg-foreground text-background text-[11px] uppercase tracking-[0.16em] font-medium hover:bg-gold transition-colors duration-300"
+                  >
+                    {t('start')}
+                    <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform rtl:rotate-180" />
+                  </button>
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </div>
     </section>
   )

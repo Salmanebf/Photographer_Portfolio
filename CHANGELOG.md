@@ -2,6 +2,50 @@
 
 Notable changes, newest first. Roadmap status lives in [`docs/ROADMAP.md`](./docs/ROADMAP.md).
 
+## 2026-12-11 — Redesign steps 3–4: point of view, formats, how a commission works, real testimonials, new contact form
+
+- **Point of view** replaces "About": quote, portrait, paragraphs, a "How I film" line and *See the films*. The fake numbers
+  (18+ documentaries, 34+ awards, 25+ countries, 12+ years) are **removed from the model and the Studio**; "Award-winning" is gone
+  from the footer and the search description; the placeholder awards band is empty (hidden).
+- **Formats** (Studio: *Formats (what you offer)*): *Company story · Artist portrait · Family story* with who it is for, typical
+  length, what you get, an optional **"from" price** (empty = not shown) and an example film; *Start with this format* scrolls to the
+  contact form with that format chosen.
+- **How a commission works**: five steps side by side, the **reply time** (from *Response time*) and a new **FAQ** (Studio field,
+  empty = hidden); `/timeline` is now titled *How a commission works* and shows the FAQ too. Formats and steps share **one cream
+  chapter** (`.surface-paper`, AA contrast measured: 6.6:1 to 16:1).
+- **Menu:** Films · About · Commission · Contact. **Home order:** Films → Point of view → Commission → Voices → Contact.
+- **Voices:** real testimonials only — the invented placeholder quotes are removed, so the section is hidden until real ones are
+  added; all quotes are shown (no carousel).
+- **Contact form:** *What kind of film?* (required), *When?* and *Budget* (optional), *Your story*; the answers reach the inbox and
+  email as `format / timing / budget` (no database change). Tests: 228 with a database (223 + 5). `docs/TESTING.md` entry U16.
+
+## 2026-12-11 — Redesign step 2: films list and "screening room" film page
+
+- **Films list:** a film index (serif title, credit line *year · runtime · place · your role*) beside a **"now showing" frame** in the
+  wide 2.39:1 cinema shape that always shows a film (the first by default, then the last one hovered or focused) and plays its
+  preview loop, with the logline and *Watch the film*. On phones and tablets each film shows in the wide frame and its clip
+  plays silently while on screen (same 3-at-once limit).
+- **Film page:** the film first, in the cinema frame (16:9 on phones) that opens like a letterbox; *Trailer coming soon* when there
+  is no video; then category, title, logline and credit line; *The story*; for client films the **commission story**
+  (brief → approach → result); *Stills* (first one wide, cover not repeated); credits; **Selections** only when real; topics;
+  *Commission a film like this*; and the **next film**.
+- **Content model:** new optional `commission {client, brief, approach, result}` (Studio: *Commission story*); *Awards* renamed
+  *Selections & awards* (real ones only). Placeholder films no longer show invented prizes; *Urban Roots* carries an example
+  commission story. Fake Sanity dataset and CMS-path test extended. Tests: 214 (+5 with a database). `docs/TESTING.md` entry U15.
+
+## 2026-12-11 — Redesign step 1: new type system and colour accents
+
+- Redesign plan agreed (review, research, 17 decisions): [`.notes/design/redesign-research.md`](./.notes/design/redesign-research.md).
+- **Fonts:** Cormorant for titles (32 px and up), Inter Tight for text, IBM Plex Mono for small labels, credits and
+  timecodes (Geist and Archivo removed). Arabic will pair Amiri + IBM Plex Sans Arabic when it ships.
+- **Fix:** the body font was never applied (the font variable lived on `<body>` but `html` asked for it), so the site
+  showed the system font; `font-sans` is now set on `<body>`.
+- **Gold is an accent only:** no gold gradients (quote accent, 404, scroll bar) or gold-filled buttons; main buttons are
+  off-white and turn gold on hover. New `paper`/`ink` colour tokens for the coming cream chapter.
+- **Hero (style only, redesign later):** serif capitals like a film title card, last line italic in gold, plain off-white
+  button (the pointer light, lean and swell are kept), mono card captions. All other effects are unchanged.
+- `docs/TESTING.md` entry U14.
+
 ## 2026-10-13 — Hero cards follow the video shape; card count fits the sizes
 
 - Cards are wide, tall or square like their video (equal area for every shape). New project field **Preview loop shape** (`previewShape`); unset = detected from the clip's real size (`VideoLoop` `onSize`), cover pictures otherwise (wide by default).

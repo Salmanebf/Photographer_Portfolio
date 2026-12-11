@@ -3,6 +3,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import Image from 'next/image'
+import { ArrowDown } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useScrollReveal } from '@/shared/hooks/use-scroll-effects'
 import SectionHeading from '@/shared/ui/section-heading'
@@ -36,8 +37,8 @@ export default function About({ settings }: AboutProps) {
     >
       <div className="absolute top-1/2 -translate-y-1/2 inset-x-0 overflow-hidden pointer-events-none opacity-[0.018]">
         <div className="animate-marquee whitespace-nowrap">
-          <span className="text-[15vw] font-bold uppercase tracking-tight">{marquee}</span>
-          <span className="text-[15vw] font-bold uppercase tracking-tight">{marquee}</span>
+          <span className="text-[15vw] font-title uppercase">{marquee}</span>
+          <span className="text-[15vw] font-title uppercase">{marquee}</span>
         </div>
       </div>
 
@@ -52,9 +53,9 @@ export default function About({ settings }: AboutProps) {
           >
             &ldquo;
           </div>
-          <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground leading-[1.2] tracking-tight">
+          <p className="font-title text-[2rem] sm:text-4xl md:text-5xl text-foreground leading-[1.15]">
             {about.quote.first}
-            <span className="text-gradient">{about.quote.accent}</span>
+            <span className="title-accent">{about.quote.accent}</span>
           </p>
         </div>
 
@@ -76,16 +77,6 @@ export default function About({ settings }: AboutProps) {
               <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent" />
             </motion.div>
             <div className="absolute -bottom-3 -end-3 w-full h-full border border-gold/15 -z-10" />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="absolute -bottom-5 -end-5 bg-gold text-background px-6 py-4"
-            >
-              <div className="text-3xl font-bold leading-none">{about.yearsBadge}</div>
-              <div className="text-[9px] uppercase tracking-[0.35em] mt-1">{t('years')}</div>
-            </motion.div>
           </motion.div>
 
           <div
@@ -105,44 +96,22 @@ export default function About({ settings }: AboutProps) {
               </p>
             ))}
 
-            {about.stats.length > 0 && (
-              <div className="grid grid-cols-3 gap-6 py-7 border-y border-border/40">
-                {about.stats.map((s, i) => (
-                  <motion.div
-                    key={s.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1, duration: 0.6 }}
-                  >
-                    <div className="text-2xl sm:text-3xl font-bold text-gold leading-none">
-                      {s.value}
-                    </div>
-                    <div className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground mt-2">
-                      {s.label}
-                    </div>
-                  </motion.div>
-                ))}
+            {about.tools.length > 0 && (
+              <div className="pt-6 border-t border-border/40">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-gold font-medium mb-3">
+                  {t('approach')}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed">{about.tools.join(' · ')}</p>
               </div>
             )}
 
-            {about.tools.length > 0 && (
-              <div>
-                <h3 className="text-[9px] uppercase tracking-[0.4em] text-gold font-medium mb-4">
-                  {t('approach')}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {about.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="px-3 py-1.5 text-[11px] text-muted-foreground border border-border/50 hover:border-gold/40 hover:text-foreground transition-all duration-300 cursor-default"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
+            <a
+              href="#portfolio"
+              className="font-mono inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-gold hover:underline underline-offset-4"
+            >
+              {t('seeFilms')}
+              <ArrowDown size={14} />
+            </a>
           </div>
         </div>
       </div>

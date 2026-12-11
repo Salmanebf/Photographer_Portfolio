@@ -10,13 +10,11 @@ import { dirOf } from '@/i18n/config'
 import type { SiteSettings } from '@/shared/content/types'
 import LanguageSwitcher from './language-switcher'
 
+/** In page order (the active link follows the scroll); the logo takes you back to the top */
 const navLinks = [
-  { href: '#home', key: 'home' },
+  { href: '#portfolio', key: 'films' },
   { href: '#about', key: 'about' },
-  { href: '#portfolio', key: 'projects' },
-  { href: '#services', key: 'services' },
-  { href: '#timeline', key: 'timeline' },
-  { href: '#testimonials', key: 'testimonials' },
+  { href: '#commission', key: 'commission' },
   { href: '#contact', key: 'contact' },
 ] as const
 
@@ -90,10 +88,10 @@ export default function Navigation({ settings }: NavigationProps) {
                 )}
               </span>
               <div className="hidden sm:block leading-none text-start">
-                <div className="text-foreground text-[11px] font-semibold tracking-[0.25em] uppercase">
+                <div className="font-mono text-foreground text-[11px] font-medium tracking-[0.18em] uppercase">
                   {settings.brand.name}
                 </div>
-                <div className="text-gold text-[9px] tracking-[0.4em] uppercase mt-0.5">
+                <div className="font-mono text-gold text-[11px] tracking-[0.18em] uppercase mt-0.5">
                   {settings.brand.discipline}
                 </div>
               </div>
@@ -105,7 +103,7 @@ export default function Navigation({ settings }: NavigationProps) {
                   key={link.href}
                   onClick={() => scrollTo(link.href)}
                   aria-current={activeSection === link.href.slice(1) ? 'true' : undefined}
-                  className={`relative px-4 py-2 text-[10px] uppercase tracking-[0.25em] font-medium transition-colors duration-300 ${
+                  className={`relative px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] font-medium transition-colors duration-300 ${
                     activeSection === link.href.slice(1)
                       ? 'text-gold'
                       : 'text-muted-foreground hover:text-foreground'
@@ -156,10 +154,10 @@ export default function Navigation({ settings }: NavigationProps) {
                   onClick={() => scrollTo(link.href)}
                   className="flex items-baseline gap-4 w-full text-start py-4 border-b border-border/30 last:border-0 group"
                 >
-                  <span className="text-gold text-xs tracking-[0.3em] font-medium">
+                  <span className="font-mono text-gold text-xs tracking-[0.16em] font-medium">
                     0{i + 1}
                   </span>
-                  <span className="text-3xl font-bold text-foreground group-hover:text-gold transition-colors">
+                  <span className="font-title text-[2.5rem] text-foreground group-hover:text-gold transition-colors">
                     {t(link.key)}
                   </span>
                 </motion.button>
@@ -173,7 +171,7 @@ export default function Navigation({ settings }: NavigationProps) {
             >
               <button
                 onClick={() => scrollTo('#contact')}
-                className="inline-flex items-center gap-3 px-8 py-4 bg-gold text-background font-semibold text-xs uppercase tracking-[0.25em] hover:bg-gold/90 transition-colors"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-foreground text-background font-mono font-medium text-[11px] uppercase tracking-[0.18em] hover:bg-gold transition-colors"
               >
                 {t('startProject')}
               </button>

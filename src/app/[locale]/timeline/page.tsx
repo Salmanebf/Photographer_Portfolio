@@ -30,7 +30,7 @@ export async function generateMetadata({
   }
 }
 
-/** The full step-by-step page (the design of this page is finished in a later round). */
+/** The Process page: how a commission works, every step in full, the reply time and the FAQ. */
 export default async function TimelinePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
@@ -47,13 +47,13 @@ export default async function TimelinePage({ params }: { params: Promise<{ local
       <Navigation settings={settings} />
       <main id="main" className="flex-1 pt-32 sm:pt-40">
         <div className="max-w-5xl mx-auto px-6 lg:px-10 mb-14">
-          <Link href="/" className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground hover:text-gold transition-colors">
+          <Link href="/" className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-gold transition-colors">
             ← {t('back')}
           </Link>
-          <h1 className="mt-8 text-4xl sm:text-6xl font-bold tracking-tight">{t('pageTitle')}</h1>
+          <h1 className="mt-8 font-title text-5xl sm:text-7xl">{t('pageTitle')}</h1>
           <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">{t('pageIntro')}</p>
         </div>
-        <Timeline steps={settings.process} variant="full" />
+        <Timeline steps={settings.process} faq={settings.faq} replyTime={settings.contact.responseTime} variant="full" />
       </main>
       <Footer settings={settings} />
     </div>

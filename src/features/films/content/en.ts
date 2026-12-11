@@ -18,7 +18,7 @@ export const projects: DocumentaryProject[] = [
     location: 'Kyoto, Japan',
     shortDescription: 'An intimate portrait of Master Takeshi Yamada, one of Japan\'s last traditional potters, as he confronts the end of a 400-year family legacy.',
     fullDescription: 'In the quiet hills of Kyoto, 82-year-old Master Takeshi Yamada shapes clay the same way his ancestors did four centuries ago. "The Last Craftsman" is an intimate exploration of tradition, identity, and the weight of legacy. Through breathtaking cinematography and deeply personal interviews, the film follows Yamada-san over three years as he confronts a painful reality: none of his children wish to inherit the family kiln. This documentary is not just about pottery — it\'s about the universal human struggle to find meaning in a world that moves faster than our traditions can keep pace. With unprecedented access to Yamada\'s workshop, home, and private reflections, we witness the final chapters of a craft that may soon vanish from the earth.',
-    awards: ['Sundance Grand Jury Prize 2024', 'Best Documentary — IDFA', 'Audience Award — Hot Docs'],
+    awards: [], // placeholder films have no real selections: the section stays hidden
     credits: [
       { role: 'Director & Cinematographer', name: 'Alex Rivera' },
       { role: 'Producer', name: 'Yuki Tanaka' },
@@ -41,7 +41,7 @@ export const projects: DocumentaryProject[] = [
     location: 'Amazon Basin & Siberia',
     shortDescription: 'A global journey to document the world\'s endangered languages and the last speakers who carry entire universes of human knowledge.',
     fullDescription: 'Every two weeks, a language dies. With it vanishes a unique way of seeing the world, accumulated over millennia. "Vanishing Voices" takes us on an extraordinary journey across three continents to meet the last speakers of endangered languages — from the depths of the Amazon rainforest to the frozen tundra of Siberia. Through their stories, we discover that language is not merely a tool for communication but a living repository of ecological knowledge, cultural memory, and human ingenuity. The film follows linguist Dr. Maria Santos as she races against time to document these vanishing tongues, while also exploring the complex reasons behind language extinction and what it means for the future of human diversity.',
-    awards: ['Berlin Film Festival — Best Doc', 'Peabody Award Nominee', 'Emmy Nominee — Outstanding Documentary'],
+    awards: [], // placeholder films have no real selections: the section stays hidden
     credits: [
       { role: 'Director & Cinematographer', name: 'Alex Rivera' },
       { role: 'Producer', name: 'Elena Vasquez' },
@@ -64,7 +64,7 @@ export const projects: DocumentaryProject[] = [
     location: 'Arctic Circle, Greenland',
     shortDescription: 'Scientists drill into ancient ice to decode Earth\'s climate past, while the Arctic they study melts beneath their feet.',
     fullDescription: 'Two kilometers beneath the Greenland ice sheet lies a record of Earth\'s climate spanning 100,000 years. "Beneath the Ice" follows a team of glaciologists as they drill into this frozen archive, extracting ice cores that reveal our planet\'s climate secrets. But as they work, the ice around them is melting at unprecedented rates. This visually stunning documentary juxtaposes the breathtaking beauty of the Arctic with the urgent reality of climate change. Through intimate footage of life on the ice, cutting-edge scientific discoveries, and the personal stories of researchers who have dedicated their lives to this work, the film creates an emotional and intellectual case for why the Arctic matters to every person on Earth.',
-    awards: ['Cannes — Climate Prize', 'National Geographic — Doc of the Year', 'Jackson Wild — Grand Teton Award'],
+    awards: [], // placeholder films have no real selections: the section stays hidden
     credits: [
       { role: 'Director & Cinematographer', name: 'Alex Rivera' },
       { role: 'Producer', name: 'Ingrid Larsen' },
@@ -87,7 +87,15 @@ export const projects: DocumentaryProject[] = [
     location: 'Detroit, USA',
     shortDescription: 'In abandoned lots of Detroit, communities are growing more than food — they\'re growing hope, healing, and a new vision for urban life.',
     fullDescription: 'In the heart of Detroit, where abandoned factories and empty lots tell the story of a city\'s decline, something extraordinary is growing. "Urban Roots" follows five community gardens across Detroit as they transform vacant land into thriving green spaces that feed neighborhoods, heal trauma, and rebuild community bonds. Through the stories of a retired autoworker turned farmer, a single mother finding purpose, and a formerly incarcerated man seeking redemption, we see how the simple act of growing food can catalyze profound social change. This is not just a film about gardening — it\'s a meditation on resilience, community, and the human need to nurture and be nurtured.',
-    awards: ['SXSW — Audience Award', 'Tribeca — Special Jury Prize', 'NAACP Image Award Nominee'],
+    commission: {
+      brief:
+        'A neighbourhood growers\' network wanted a film to show funders and the city what three years of community gardens had changed — without turning residents into a fundraising pitch.',
+      approach:
+        'No interviews to camera at first: a season of filming alongside the gardeners, then conversations recorded in the gardens themselves. The residents chose which stories went in.',
+      result:
+        'A feature and a 6-minute cut for funders. The short is screened at every public meeting about the city\'s land plan.',
+    },
+    awards: [], // placeholder films have no real selections: the section stays hidden
     credits: [
       { role: 'Director & Cinematographer', name: 'Alex Rivera' },
       { role: 'Producer', name: 'Denise Williams' },
@@ -110,7 +118,7 @@ export const projects: DocumentaryProject[] = [
     location: 'Global — 6 Countries',
     shortDescription: 'A global investigation into the dying rivers of the world and the communities fighting to save the veins of our planet.',
     fullDescription: 'Rivers are the arteries of our planet, carrying water, nutrients, and life across continents. But today, many of the world\'s greatest rivers are dying — choked by pollution, drained by overuse, and severed by dams. "Silent Rivers" travels to six countries to document the crisis unfolding along the Ganges, the Colorado, the Danube, the Mekong, the Niger, and the Yangtze. Through breathtaking aerial cinematography, underwater footage, and deeply personal stories of river communities, the film reveals the interconnected nature of our water crisis while highlighting the inspiring efforts of those fighting to restore these vital waterways.',
-    awards: ['Wildscreen — Golden Panda', 'EarthX — Best Environmental Film', 'Raindance — Best Documentary'],
+    awards: [], // placeholder films have no real selections: the section stays hidden
     credits: [
       { role: 'Director & Cinematographer', name: 'Alex Rivera' },
       { role: 'Producer', name: 'Li Wei Zhang' },
@@ -133,7 +141,7 @@ export const projects: DocumentaryProject[] = [
     location: 'Philippines & New Zealand',
     shortDescription: 'Indigenous tattoo artists across the Pacific are reviving ancient traditions that colonialism tried to erase.',
     fullDescription: 'For centuries, indigenous peoples of the Pacific marked their bodies with intricate tattoos that told stories of identity, status, and spiritual connection. Then colonialism came, and these sacred traditions were suppressed, stigmatized, and nearly lost. "The Ink Keepers" follows three indigenous tattoo artists — a Filipino mambabatok, a Maori ta moko practitioner, and a Samoan tatau master — as they revive these ancient art forms and reclaim their cultural heritage through the very practice that was used to shame their ancestors. With stunning close-up cinematography of the tattooing process, intimate interviews, and archival footage, the film explores how an ancient art form is becoming a powerful tool for cultural resilience.',
-    awards: ['Venice — Best Documentary', 'APA — Special Recognition', 'MPI — Best Cultural Doc'],
+    awards: [], // placeholder films have no real selections: the section stays hidden
     credits: [
       { role: 'Director & Cinematographer', name: 'Alex Rivera' },
       { role: 'Producer', name: 'Kiri Aroha' },

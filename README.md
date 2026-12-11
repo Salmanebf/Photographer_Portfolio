@@ -25,6 +25,7 @@ Dark editorial design, one page per film, lots of short looping video, a CMS the
 | Contact email      | **Resend** (optional)           | Email notification on a new message                   | One handler: `features/contact/handlers/email.ts` |
 
 Front end: **Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · Framer Motion** · translations with **next-intl**.
+Type: **Cormorant** (titles, 32 px and up — `font-title`), **Inter Tight** (text), **IBM Plex Mono** (labels, credits), loaded with `next/font` in `src/app/fonts.ts`; gold (`--gold`) is an accent only.
 Language: TypeScript. Tests: Vitest. CI: GitHub Actions.
 
 ```
@@ -46,13 +47,17 @@ Browser ─► Vercel (Next.js)
 
 ## Site structure
 
-**Live today** (home page, in order): Hero (orbit of project cards) · About · Awards ticker (hidden while empty) · Projects ·
-Services (what I offer) · Timeline · Reviews ("What Clients Say") · Contact · Footer, plus a detail page per project at
-`/<language>/work/<slug>` and the full process at `/<language>/timeline`. Every page exists in **English (`/en`) and French (`/fr`)**,
+**Live today** (home page, in order): Hero (orbit of project cards) · Films (film index + a "now showing" frame in the wide 2.39:1
+cinema shape) · Point of view (`#about`) · Selections band (real ones only; hidden while empty) · **a cream "Commission" chapter**
+(`#commission`: three Formats with who / length / what you get / optional price, then How a commission works — steps, reply time,
+FAQ) · Voices (real testimonials only; hidden while empty) · Contact (format, timing, budget, story) · Footer. Menu: Films · About ·
+Commission · Contact, plus a "screening room" page per film at
+`/<language>/work/<slug>` (player first in the cinema frame, logline and credit line, story, commission story for client films, stills,
+real selections only, next film) and *How a commission works* in full at `/<language>/timeline`. Every page exists in **English (`/en`) and French (`/fr`)**,
 with a language switcher in the header; the right-to-left layout for Arabic is prepared but Arabic is not enabled yet.
 
-**Next** (details in the roadmap): the foundations above get refined section by section — creative About that sells a filmmaker
-with no awards yet, the look of Projects / Services / Reviews, the Timeline detail page — then launch (domain, analytics, backups).
+**Next** (details in the roadmap and `.notes/design/redesign-research.md`): the cinematic orbit hero with the filmmaker's best shots (when he
+provides them) — then launch (domain, analytics, backups).
 Later: a photo gallery page.
 
 ---
@@ -122,10 +127,10 @@ src/
   features/                each feature owns its UI, types, placeholder content, CMS query and normaliser
     hero/                  orbit hero: `orbit-hero.tsx` (markup, button), `orbit-math.ts` (pure card-ring maths, tested), `orbit-engine.ts` (applies it each frame), `orbit-hero.css`
     about/ awards/         home-page sections (their text comes from site settings)
-    timeline/              "Timeline" section (home summary) and its full page `/timeline`; reads the editable steps
+    timeline/              "How a commission works" (home summary: steps, reply time, FAQ) and its full page `/timeline`; reads the editable steps + FAQ
     films/                 types.ts · content/{en,fr,index}.ts (placeholders) · normalize.ts · data.ts (CMS query + fallback)
                            · portfolio grid, film detail page      (services/, testimonials/ and photography/ follow the same shape)
-    services/ testimonials/   sections + their data
+    services/ testimonials/   formats (what is offered) and real testimonials + their data
     photography/           photo series: data layer only (no page yet — the gallery comes later)
     contact/
       schema.ts           zod validation
@@ -137,18 +142,18 @@ src/
       ui/contact.tsx      the form section (swap for a booking form)
       ui/inbox.tsx        the owner's message list (rendered by app/admin/messages)
   shared/
-    content/              site settings (types, CMS normaliser, getter) — brand, hero, about, awards band, timeline steps, SEO…
+    content/              site settings (types, CMS normaliser, getter) — brand, hero, about, selections band, commission steps, FAQ, SEO…
     admin/                owner sign-in: signed cookie (`session.ts`), page guard (`guard.ts`), owner-area text (`text.ts`)
     media/                VideoLoop, StreamPlayer, playback limiter, viewer prefs  → docs/PERFORMANCE.md
     layout/               navigation, footer, language switcher, draft-preview banner
     effects/              custom cursor, magnetic, scroll progress
     ui/                   shadcn primitives + section heading
-    hooks/ lib/           scroll effects, toast, `cn`
+    hooks/ lib/           scroll effects, toast, `cn`, `contact-intent` ("Start with this format" → pre-selects the contact form)
   i18n/                   languages: config (EN/FR, RTL list), routing, request, negotiate, seo (hreflang), cookie
   messages/               en.json, fr.json — every piece of interface text (buttons, labels, errors…)
   lib/
     cms/                  Sanity client (published + draft), `cmsFetch`, draft-mode detection, per-language `pickLocale`, preview helpers
-    site.config.ts        English site copy (brand, hero, about, awards, process, contact…); French in content/fr.ts
+    site.config.ts        English site copy (brand, hero, about, selections, process, FAQ, contact…); French in content/fr.ts
     merge.ts secrets.ts db.ts   deep merge, constant-time compare, Postgres client
 sanity/                   schemas/ (project, photoSeries, service, testimonial, siteSettings, locale) · components/ (Studio logo)
 sanity.config.ts          Studio: brand theme, sidebar structure, document actions
@@ -218,7 +223,7 @@ not replace checking against a real Sanity project (see `docs/TESTING.md`).
   `src/messages/<code>.json`, add `<code>.ts` next to each `fr.ts` (site: `src/lib/content`; films, services, testimonials,
   photography: their `content/` folders) and register it in that folder's `index.ts` (site: `shared/content/site-settings.ts`). The CMS
   boxes, hreflang, sitemap, `<html lang dir>` and mirrored layout follow automatically (see `docs/ROADMAP.md` for what
-  Arabic still needs: translations, a font, a review of the remaining directional animations).
+  Arabic still needs: translations, loading its fonts — chosen: Amiri + IBM Plex Sans Arabic — and a review of the remaining directional animations).
 
 ### Videos
 
@@ -230,17 +235,24 @@ Reduced-motion / Data Saver / 2G visitors get the poster instead. Details, budge
 
 ### Data model
 
-`DocumentaryProject` (`src/features/films/types.ts`): `id, slug, title, subtitle, category (key), image, year, duration, location,
-shortDescription, fullDescription, awards[], credits[{role,name}], gallery[], tags[], video?, preview?, previewShape? (landscape | portrait | square), featured?`.
+`DocumentaryProject` (`src/features/films/types.ts`): `id, slug, title, subtitle (the logline), category (key), image, year, duration, location,
+shortDescription, fullDescription, awards[] (real selections only; shown as "Selections", hidden when empty), credits[{role,name}] (first = the
+filmmaker's role), gallery[], tags[], video?, preview?, previewShape? (landscape | portrait | square), featured?, commission? {client?, brief, approach, result}`
+(commissioned films only; per-language text; shown as brief → approach → result on the film page).
 The Sanity `project` type mirrors it, plus `order`; its text fields are per-language. `PhotoSeries`
 (`src/features/photography/types.ts`): `id, slug, title, description?, location, year, cover, photos[{src, width?, height?,
 alt, caption?}], relatedProject? (a film slug), featured?`. `SiteSettings` (`src/shared/content/types.ts`) also carries
-the hero headline (`hero.headline`, one word per line), the awards band (`recognitions[]`), the timeline steps (`process[]`) and SEO (`seo.title/description/keywords/ogImage`).
+the hero headline (`hero.headline`, one word per line), the selections band (`recognitions[]`, real ones only), the commission steps (`process[]`),
+the FAQ (`faq[{question, answer}]`) and SEO (`seo.title/description/keywords/ogImage`). `Service` (`src/features/services/types.ts`, a *format*):
+`key (company | artist | family | other — the contact-form choice it pre-selects), title, description, audience, length, includes[], priceFrom
+(empty = no price shown), exampleProject? (a film slug)`. A format's *Start with this format* button pre-selects the form through
+`src/shared/lib/contact-intent.ts` (a browser event, so features stay independent).
 Contact messages: table
 `contact_messages` (`id uuid, name, email, subject, message, is_read boolean, created_at timestamptz, locale text, kind text, details jsonb`)
 and `contact_rate_limits` (the form's rate-limit counters; visitor addresses are stored only as a one-way hash),
-both created (and upgraded) automatically on first use. `kind` is `inquiry` today; `details` holds extra answers for
-a future booking form, so adding one needs no database change.
+both created (and upgraded) automatically on first use. `kind` is `inquiry` today; `details` holds the form's extra
+answers — today `format`, `timing` and `budget` (labels in the visitor's language; the format is also the `subject`) — so a
+booking form later needs no database change.
 To read messages: the owner inbox at **`/admin/messages`** (sign in with `ADMIN_PASSWORD`; mark read/unread, delete, reply by email),
 the SQL editor of your database provider (`select * from contact_messages order by created_at desc`),
 or `GET /api/contact` with `CONTACT_ADMIN_TOKEN`.

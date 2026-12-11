@@ -23,6 +23,7 @@ const PROJECT_FIELDS = `
   preview,
   previewShape,
   featured,
+  commission,
   "image": image.asset->url,
   "gallery": gallery[].asset->url`
 

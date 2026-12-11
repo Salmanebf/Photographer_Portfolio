@@ -7,11 +7,9 @@ import { useRouter } from '@/i18n/routing'
 import type { SiteSettings } from '@/shared/content/types'
 
 const navLinks = [
-  { key: 'home', href: '#home' },
+  { key: 'films', href: '#portfolio' },
   { key: 'about', href: '#about' },
-  { key: 'projects', href: '#portfolio' },
-  { key: 'services', href: '#services' },
-  { key: 'timeline', href: '#timeline' },
+  { key: 'commission', href: '#commission' },
   { key: 'contact', href: '#contact' },
 ] as const
 
@@ -55,10 +53,10 @@ export default function Footer({ settings }: FooterProps) {
                 )}
               </div>
               <div className="leading-none">
-                <div className="text-foreground text-[11px] font-semibold tracking-[0.25em] uppercase">
+                <div className="font-mono text-foreground text-[11px] font-medium tracking-[0.18em] uppercase">
                   {settings.brand.name}
                 </div>
-                <div className="text-gold text-[9px] tracking-[0.4em] uppercase mt-0.5">
+                <div className="font-mono text-gold text-[11px] tracking-[0.18em] uppercase mt-0.5">
                   {settings.brand.discipline}
                 </div>
               </div>
@@ -74,7 +72,7 @@ export default function Footer({ settings }: FooterProps) {
                     href={socials.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground hover:text-gold transition-colors"
+                    className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-gold transition-colors"
                   >
                     Instagram
                   </a>
@@ -84,7 +82,7 @@ export default function Footer({ settings }: FooterProps) {
                     href={socials.vimeo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground hover:text-gold transition-colors"
+                    className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-gold transition-colors"
                   >
                     Vimeo
                   </a>
@@ -94,7 +92,7 @@ export default function Footer({ settings }: FooterProps) {
                     href={socials.letterboxd}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground hover:text-gold transition-colors"
+                    className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-gold transition-colors"
                   >
                     Letterboxd
                   </a>
@@ -104,7 +102,7 @@ export default function Footer({ settings }: FooterProps) {
                     href={socials.twitter}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground hover:text-gold transition-colors"
+                    className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-gold transition-colors"
                   >
                     Twitter
                   </a>
@@ -114,7 +112,7 @@ export default function Footer({ settings }: FooterProps) {
           </div>
 
           <div>
-            <h3 className="text-[9px] uppercase tracking-[0.4em] text-gold font-medium mb-5">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold font-medium mb-5">
               {t('navigation')}
             </h3>
             <ul className="space-y-2.5">
@@ -139,7 +137,7 @@ export default function Footer({ settings }: FooterProps) {
           </p>
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-muted-foreground hover:text-gold transition-colors group"
+            className="font-mono flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-gold transition-colors group"
           >
             {t('backToTop')}
             <ArrowUp size={12} className="group-hover:-translate-y-0.5 transition-transform" />

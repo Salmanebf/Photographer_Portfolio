@@ -37,7 +37,6 @@ export const baseDocuments = () => [
     aboutQuote: { en: 'CMS quote first part, and the accent.', fr: 'Citation CMS première partie, et l’accent.' },
     aboutParagraphs: [{ en: 'CMS paragraph one.', fr: 'Paragraphe CMS un.' }, { en: 'CMS paragraph two (English only).' }],
     aboutTools: [{ en: 'Mock camera', fr: 'Caméra fictive' }],
-    aboutStats: [{ value: '9', label: { en: 'Mock stat', fr: 'Stat fictive' } }],
     recognitions: [
       { en: 'Mock Festival — Jury Prize', fr: 'Festival fictif — Prix du jury' },
       { en: 'Mock Press — Featured' },
@@ -47,6 +46,11 @@ export const baseDocuments = () => [
       { _key: 'p1', title: { en: 'Listen', fr: 'Écouter' }, description: { en: 'We start by listening.', fr: 'Nous commençons par écouter.' } },
       { _key: 'p2', title: { en: 'Film', fr: 'Filmer' }, description: { en: 'We film on location.' } },
       { _key: 'p3', title: { en: 'Finish' }, description: { en: 'Edit, sound and colour.' } },
+    ],
+    faq: [
+      { _key: 'q1', question: { en: 'Mock question?', fr: 'Question fictive ?' }, answer: { en: 'Mock answer.', fr: 'Réponse fictive.' } },
+      { _key: 'q2', question: { en: 'English-only question?' }, answer: { en: 'English-only answer.' } },
+      { _key: 'q3', question: { en: 'No answer, so not shown' } },
     ],
     contactEmail: 'cms@example.com',
     contactLocation: { en: 'Mock City', fr: 'Ville fictive' },
@@ -71,6 +75,12 @@ export const baseDocuments = () => [
     shortDescription: { en: 'Short English description.', fr: 'Courte description française.' },
     fullDescription: { en: 'Long English description.', fr: 'Longue description française.' },
     awards: ['Mock Prize 2025'],
+    commission: {
+      client: 'Mock Client',
+      brief: { en: 'Mock brief (CMS).', fr: 'Demande fictive (CMS).' },
+      approach: { en: 'Mock approach, English only.' },
+      result: { en: 'Mock result (CMS).', fr: 'Résultat fictif (CMS).' },
+    },
     credits: [{ role: { en: 'Director', fr: 'Réalisation' }, name: 'Alex Rivera' }],
     tags: ['mock'],
     image: image('image-craftsman'),
@@ -115,7 +125,19 @@ export const baseDocuments = () => [
   },
 
   /* ---------- services & testimonials ---------- */
-  { _id: 'service-one', _type: 'service', title: { en: 'Mock Service One', fr: 'Service fictif un' }, description: { en: 'First mock service.', fr: 'Premier service fictif.' }, order: 1 },
+  {
+    _id: 'service-one',
+    _type: 'service',
+    formatKey: 'artist',
+    title: { en: 'Mock Service One', fr: 'Service fictif un' },
+    description: { en: 'First mock service.', fr: 'Premier service fictif.' },
+    audience: { en: 'Mock audience', fr: 'Public fictif' },
+    length: { en: '5–10 min' },
+    includes: [{ en: 'Mock item one', fr: 'Élément fictif un' }, { en: 'Mock item two' }],
+    priceFrom: { en: 'From €1,234 (mock)', fr: 'À partir de 1 234 € (fictif)' },
+    exampleProject: ref('project-one'),
+    order: 1,
+  },
   { _id: 'service-two', _type: 'service', title: { en: 'Mock Service Two' }, description: { en: 'Second mock service.' }, order: 2 },
   {
     _id: 'testimonial-one',

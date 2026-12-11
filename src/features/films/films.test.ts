@@ -3,6 +3,7 @@ import { projects } from './content/en'
 import { projects as fr } from './content/fr'
 import { staticProjects } from './content'
 import { getAllProjectSlugs, getProjectBySlug, getProjects } from './data'
+import { nextProject } from './next'
 import { normalizeSanityProject } from './normalize'
 
 describe('placeholder films in French', () => {
@@ -95,5 +96,44 @@ describe('preview clip shape from the CMS', () => {
     for (const bad of ['wide', '', null, 3, undefined]) {
       expect(normalizeSanityProject({ ...doc, previewShape: bad }, 'en').previewShape).toBeUndefined()
     }
+  })
+})
+
+describe('commission story (brief → approach → result) from the CMS', () => {
+  const doc = { _id: 'c', slug: 'c', title: { en: 'C' } }
+  it('is translated with English fallback, and keeps the client name', () => {
+    const f = normalizeSanityProject(
+      {
+        ...doc,
+        commission: {
+          client: 'Acme',
+          brief: { en: 'The brief', fr: 'La demande' },
+          approach: { en: 'The approach' },
+          result: { en: 'The result', fr: 'Le résultat' },
+        },
+      },
+      'fr'
+    )
+    expect(f.commission).toEqual({ client: 'Acme', brief: 'La demande', approach: 'The approach', result: 'Le résultat' })
+  })
+  it('is absent when the film is not a commission (no field, or every part empty)', () => {
+    expect(normalizeSanityProject(doc, 'en').commission).toBeUndefined()
+    expect(normalizeSanityProject({ ...doc, commission: { client: 'Acme', brief: { en: ' ' } } }, 'en').commission).toBeUndefined()
+  })
+  it('keeps a partly filled story (missing parts are empty and simply not shown)', () => {
+    const f = normalizeSanityProject({ ...doc, commission: { brief: { en: 'Only a brief' } } }, 'en')
+    expect(f.commission).toEqual({ client: undefined, brief: 'Only a brief', approach: '', result: '' })
+  })
+})
+
+describe('next film', () => {
+  const list = [{ slug: 'a' }, { slug: 'b' }, { slug: 'c' }]
+  it('is the following film, wrapping round to the first', () => {
+    expect(nextProject(list, 'a')?.slug).toBe('b')
+    expect(nextProject(list, 'c')?.slug).toBe('a')
+  })
+  it('is null when there is no other film, or the slug is unknown', () => {
+    expect(nextProject([{ slug: 'a' }], 'a')).toBeNull()
+    expect(nextProject(list, 'zzz')).toBeNull()
   })
 })

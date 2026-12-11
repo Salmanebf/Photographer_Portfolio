@@ -3,19 +3,16 @@
     "skipToContent": "Skip to content"
   },
   "nav": {
-    "home": "Home",
     "about": "About",
-    "projects": "Projects",
-    "services": "Services",
-    "timeline": "Timeline",
-    "testimonials": "Reviews",
     "contact": "Contact",
     "startProject": "Start a Project",
     "backToTop": "Back to top",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "primary": "Primary",
-    "mobilePrimary": "Mobile primary"
+    "mobilePrimary": "Mobile primary",
+    "films": "Films",
+    "commission": "Commission"
   },
   "language": {
     "label": "Language",
@@ -27,10 +24,9 @@
     "viewProjects": "See my projects"
   },
   "about": {
-    "label": "About",
-    "title": "The Story Behind the Lens",
-    "years": "Years",
-    "approach": "Approach & Tools",
+    "label": "Point of view",
+    "title": "Why I make films",
+    "approach": "How I film",
     "imageAlt": "{name}, documentary filmmaker",
     "marqueeWords": [
       "Documentary",
@@ -39,26 +35,32 @@
       "Reality",
       "Culture",
       "Heritage"
-    ]
+    ],
+    "seeFilms": "See the films"
   },
   "films": {
     "label": "Selected Work",
-    "title": "Projects",
+    "title": "Films",
     "description": "Each film is a journey into real stories that shape our understanding of the world.",
     "all": "All",
     "filterAria": "Filter projects by category",
-    "preview": "Preview",
-    "hoverHint": "Hover any film to preview",
-    "previewing": "Previewing",
-    "allFilms": "All Projects",
-    "synopsis": "Synopsis",
-    "gallery": "Gallery",
-    "awards": "Awards",
-    "awardCount": "{count, plural, one {# Award} other {# Awards}}",
+    "allFilms": "All films",
+    "synopsis": "The story",
+    "gallery": "Stills",
+    "awards": "Selections",
     "credits": "Credits",
     "topics": "Topics",
-    "discuss": "Discuss This Project",
-    "galleryImageAlt": "{title} — gallery image {n}"
+    "galleryImageAlt": "{title} — still {n}",
+    "nowShowing": "Now showing",
+    "watchFilm": "Watch the film",
+    "trailerSoon": "Trailer coming soon",
+    "commissioned": "Commissioned film",
+    "client": "Client",
+    "brief": "The brief",
+    "approach": "The approach",
+    "result": "The result",
+    "commissionLike": "Commission a film like this",
+    "nextFilm": "Next film"
   },
   "categories": {
     "cultural-heritage": "Cultural Heritage",
@@ -71,46 +73,56 @@
     "play": "Play {title} trailer"
   },
   "services": {
-    "label": "Services",
-    "title": "What I Offer",
-    "description": "End-to-end documentary filmmaking, from initial concept to global distribution and impact."
+    "label": "Commission a film",
+    "title": "Three ways to tell your story",
+    "description": "Every film is made for one person, company or family. These are the usual starting points — tell me if yours is different.",
+    "for": "For",
+    "length": "Length",
+    "includes": "You get",
+    "from": "Price",
+    "example": "See an example: {title}",
+    "start": "Start with this format"
   },
   "timeline": {
-    "label": "Timeline",
-    "title": "From First Idea to Final Cut",
-    "description": "Every project moves through the same clear steps, so you always know what happens next.",
+    "label": "How a commission works",
+    "title": "From a first conversation to your film",
+    "description": "The same clear steps every time, so you always know what happens next.",
     "more": "See the full process",
     "back": "Back to home",
-    "pageTitle": "How a project comes together",
-    "pageIntro": "The steps below are how a film goes from a first conversation to a finished piece you can share.",
+    "pageTitle": "How a commission works",
+    "pageIntro": "From a first conversation to a finished film you can share — the steps, what you can expect at each one, and the questions clients ask most.",
     "step": "Step {n}",
-    "stepsAria": "Project steps",
-    "cta": "Tell me your story"
+    "stepsAria": "Commission steps",
+    "cta": "Tell me your story",
+    "reply": "Reply time",
+    "replyNote": "A personal reply to every message.",
+    "faqTitle": "Questions clients ask"
   },
   "testimonials": {
-    "label": "Clients",
-    "title": "What Clients Say",
-    "itemAria": "Testimonial {n}",
-    "previous": "Previous testimonial",
-    "next": "Next testimonial"
+    "label": "Voices",
+    "title": "What clients say",
+    "marqueeWords": [
+      "Words",
+      "Trust",
+      "Story",
+      "Truth"
+    ]
   },
   "contact": {
     "label": "Contact",
     "title": "Let's Tell Your Story",
-    "description": "Have a story that needs to be told? I'd love to hear about it.",
+    "description": "Tell me what kind of film you have in mind and roughly when. I reply to every message personally.",
     "honeypot": "Website (leave empty)",
     "name": "Name",
     "email": "Email",
-    "project": "Project",
-    "message": "Message",
+    "message": "Your story",
     "namePlaceholder": "Your name",
     "emailPlaceholder": "your@email.com",
-    "projectPlaceholder": "Tell me about your documentary idea",
-    "messagePlaceholder": "Your story, vision, and timeline...",
+    "messagePlaceholder": "Who is it about, who is it for, and anything else I should know.",
     "send": "Send Message",
     "sending": "Sending...",
     "successTitle": "Message sent",
-    "successBody": "Thank you for reaching out. I'll respond within 24 hours.",
+    "successBody": "Thank you — I'll reply to you personally.",
     "errorTitle": "Error",
     "errorGeneric": "Something went wrong. Please try again or email me directly.",
     "available": "Available for Projects",
@@ -133,7 +145,24 @@
       "too_many_links": "Please include no more than 3 links in your message.",
       "rate_limited": "Too many requests — please try again in a minute.",
       "server_error": "Failed to process your message"
-    }
+    },
+    "formatLegend": "What kind of film?",
+    "formats": {
+      "company": "A company story",
+      "artist": "An artist portrait",
+      "family": "A family story",
+      "other": "Something else / not sure yet"
+    },
+    "formatRequired": "Please choose what kind of film you have in mind (\"Something else\" is fine).",
+    "timingLegend": "When do you need it? (optional)",
+    "timings": {
+      "asap": "As soon as possible",
+      "soon": "Within 3 months",
+      "later": "In 3–6 months",
+      "open": "No date yet"
+    },
+    "budget": "Budget (optional)",
+    "budgetPlaceholder": "A rough range is enough"
   },
   "footer": {
     "navigation": "Navigation",

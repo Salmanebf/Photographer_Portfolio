@@ -26,7 +26,7 @@ export default function SectionHeading({
         }`}
       >
         <div className="h-px w-8 bg-gold/40" />
-        <span className="text-[9px] uppercase tracking-[0.5em] text-gold font-medium">
+        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
           {label}
         </span>
         <div className="h-px w-8 bg-gold/40" />
@@ -34,7 +34,7 @@ export default function SectionHeading({
 
       <div className="overflow-hidden">
         <h2
-          className={`text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground reveal-text ${
+          className={`font-title text-[2.5rem] sm:text-5xl md:text-6xl text-foreground reveal-text ${
             isRevealed ? 'revealed' : ''
           }`}
           style={{ transitionDelay: '120ms' }}

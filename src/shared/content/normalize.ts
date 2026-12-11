@@ -37,22 +37,21 @@ export function applySanitySettings(base: SiteSettings, data: any, locale: Local
     }
   }
   if (data.aboutImageUrl) merged.about.image = data.aboutImageUrl
-  if (data.aboutYearsBadge) merged.about.yearsBadge = data.aboutYearsBadge
   const paragraphs = pickLocaleList(data.aboutParagraphs, locale)
   if (paragraphs.length) merged.about.paragraphs = paragraphs
   const tools = pickLocaleList(data.aboutTools, locale)
   if (tools.length) merged.about.tools = tools
-  if (Array.isArray(data.aboutStats) && data.aboutStats.length) {
-    merged.about.stats = data.aboutStats.map((s: any) => ({
-      value: String(s.value ?? ''),
-      label: text(s.label) ?? '',
-    }))
-  }
 
   // An editor who clears the list on purpose wants the band hidden, so an
   // explicitly saved (even empty) list replaces the placeholder awards.
   if (Array.isArray(data.recognitions)) {
     merged.recognitions = pickLocaleList(data.recognitions, locale)
+  }
+  // Like the awards band: a saved list (even empty) replaces the placeholder questions
+  if (Array.isArray(data.faq)) {
+    merged.faq = data.faq
+      .map((f: any) => ({ question: text(f.question) ?? '', answer: text(f.answer) ?? '' }))
+      .filter((f: { question: string; answer: string }) => f.question && f.answer)
   }
   if (Array.isArray(data.processSteps) && data.processSteps.length) {
     merged.process = data.processSteps
