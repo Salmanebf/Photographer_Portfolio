@@ -115,12 +115,6 @@ export const siteSettings = defineType({
       group: 'about',
     }),
     defineField({
-      name: 'aboutYearsBadge',
-      title: 'Years Badge',
-      type: 'string',
-      group: 'about',
-    }),
-    defineField({
       name: 'aboutParagraphs',
       title: 'About Paragraphs',
       type: 'array',
@@ -134,28 +128,13 @@ export const siteSettings = defineType({
       of: [{ type: 'localeString' }],
       group: 'about',
     }),
-    defineField({
-      name: 'aboutStats',
-      title: 'About Stats',
-      type: 'array',
-      group: 'about',
-      of: [
-        {
-          type: 'object',
-          fields: [
-            { name: 'value', type: 'string' },
-            { name: 'label', type: 'localeString' },
-          ],
-        },
-      ],
-    }),
 
     // AWARDS & PRESS
     defineField({
       name: 'recognitions',
-      title: 'Awards & Press Mentions',
+      title: 'Selections, Awards & Press (real ones only)',
       description:
-        'Shown as a scrolling band under the introduction. Add one line per award or mention. Leave the list empty to hide the band.',
+        'Shown as a scrolling band under the introduction. One line per real festival selection, award or press mention. Leave the list empty to hide the band.',
       type: 'array',
       of: [{ type: 'localeString' }],
       group: 'recognition',
@@ -164,8 +143,8 @@ export const siteSettings = defineType({
     // TIMELINE
     defineField({
       name: 'processSteps',
-      title: 'Timeline — Steps',
-      description: 'The phases of a project, in order (shown in the Timeline section and on its own page)',
+      title: 'How a commission works — Steps',
+      description: 'The steps of a commission, in order (shown on the home page and on the Process page)',
       type: 'array',
       group: 'process',
       of: [
@@ -179,6 +158,24 @@ export const siteSettings = defineType({
           preview: {
             select: { title: 'title.en', subtitle: 'description.en' },
           },
+        },
+      ],
+    }),
+    defineField({
+      name: 'faq',
+      title: 'Questions clients ask (FAQ)',
+      description: 'Shown under the steps on the home page and on the Process page. Leave the list empty to hide it.',
+      type: 'array',
+      group: 'process',
+      of: [
+        {
+          type: 'object',
+          name: 'faqItem',
+          fields: [
+            { name: 'question', title: 'Question', type: 'localeString', validation: requireDefaultLanguage },
+            { name: 'answer', title: 'Answer', type: 'localeText', validation: requireDefaultLanguage },
+          ],
+          preview: { select: { title: 'question.en', subtitle: 'answer.en' } },
         },
       ],
     }),
@@ -244,8 +241,8 @@ export const siteSettings = defineType({
   groups: [
     { name: 'hero', title: 'Hero', default: true },
     { name: 'about', title: 'About' },
-    { name: 'recognition', title: 'Awards & Press' },
-    { name: 'process', title: 'Timeline' },
+    { name: 'recognition', title: 'Selections & Press' },
+    { name: 'process', title: 'How a commission works' },
     { name: 'contact', title: 'Contact' },
     { name: 'footer', title: 'Footer' },
     { name: 'seo', title: 'Search & Sharing' },

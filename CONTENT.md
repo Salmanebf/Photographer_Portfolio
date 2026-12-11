@@ -24,11 +24,14 @@ change both when you change a sentence):
 - **Hero background**: the default is the dark background of the design. To use a picture instead, set `hero.image` (e.g. `'/images/my-photo.png'`); it is shown dimmed. There is no video background.
   The cards circling the headline are your **projects**: each shows its cover image, and if the project has a *Preview loop* the card plays that short silent video (on both faces).
   **The cards take the shape of their video** (wide, tall or square) and the **number of cards (3 to 8) is chosen automatically** from the screen size and the shapes, so the ring is never crowded or bare; wide and tall cards take turns.
-- **About section**, **stats**, **tools**, **contact info**, **socials**,
-  **studio hours** — all in this file.
-- **Awards band** (`recognitions`) — the scrolling list of awards/press. Empty
-  list = the band is hidden. **Timeline steps** (`process`) — title and text
-  of each step; add or remove steps freely.
+- **Point of view** (`about`: the quote, portrait, paragraphs, "How I film" list), **contact info**, **socials**,
+  **studio hours** — all in this file. (There are no "stats" or "years" numbers any more: the site only shows
+  what is real.)
+- **Selections band** (`recognitions`) — the scrolling list of **real** festival selections, awards or press. It is
+  empty in the placeholders, so the band is hidden. **How a commission works** (`process`) — title and text of each
+  step; add or remove steps freely. **FAQ** (`faq`) — question + answer pairs shown under the steps; empty = hidden.
+  The placeholder steps and answers (e.g. "two rounds of changes included", "a proposal within a week") are
+  **examples to confirm or change** — they describe how you work.
 
 Films, services, testimonials and photo series each live in their own folder:
 `src/features/films/content/en.ts`, `src/features/services/content/en.ts`,
@@ -93,9 +96,12 @@ site falls back to `site.config.ts` / `data.ts`.
 
 ### What can be edited in the studio
 
-- **Site Settings** (tabs): *Hero*, *About*, **Awards & Press** (one line per award
-  or mention; leave empty to hide the scrolling band), **Hero Headline** (the big words), **Timeline** (the project
-  steps: title + what happens — shown in the *Timeline* section and on the page `/timeline`), *Contact*, *Footer*, and **Search & Sharing**
+- **Site Settings** (tabs): *Hero*, *About* (shown as **Point of view**: quote, portrait, paragraphs, how you film),
+  **Selections & Press** (one line per **real** selection, award or mention; leave empty to hide the scrolling band),
+  **Hero Headline** (the big words), **How a commission works** (the steps: title + what happens, and the
+  **Questions clients ask (FAQ)**: question + answer — both shown on the home page and on the page `/timeline`,
+  now titled *How a commission works*), *Contact* (the *Response time* also appears as the **reply time** under
+  the steps), *Footer*, and **Search & Sharing**
   (search-engine title, description, keywords, and the picture shown when the site
   is shared — it defaults to the hero background picture, if you set one). Also: brand color, logo (image or
   monogram).
@@ -126,8 +132,21 @@ site falls back to `site.config.ts` / `data.ts`.
   location, year, the photos (each with a **description for screen readers and search
   engines**, and an optional caption), an optional link to the film it was shot
   alongside, order. Describe every photo — the Studio warns when it is empty.
-- **Services** — title + description for each offering.
-- **Testimonials** — quotes, names, roles, optional linked project.
+- **Formats (what you offer)** — one document per format (the site starts with *Company story*, *Artist portrait*,
+  *Family story*): title, description, **who it is for**, **typical length**, **what the client gets** (one line per
+  item), an optional **starting price** written exactly as you want it shown (e.g. *From €6,000* / *À partir de
+  6 000 €*; **leave it empty to show no price**), an optional **example film**, and the **contact form choice** it
+  pre-selects when a visitor clicks *Start with this format*. They appear in the cream *Commission a film* chapter.
+- **Testimonials** — **real quotes only**, with the person's name, role and optional linked film. The section is
+  hidden while there are none (the site ships with none — never invent one); with one quote it is shown large, with
+  several they are all shown (no slideshow).
+
+### The contact form and your inbox
+
+Visitors choose **what kind of film** (company / artist / family / something else — required), optionally **when**
+they need it and a **budget**, then write their story. In your inbox (`/admin/messages`) and in the notification email
+each message shows these answers as *format*, *timing* and *budget* (in the visitor's language), and the format is
+used as the message's subject.
 
 ### Previewing before you publish
 

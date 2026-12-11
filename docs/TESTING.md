@@ -4,7 +4,7 @@ This file is **for you (the client)**. Updates were built and tested by the deve
 later — so every update below says (1) what changed, (2) what was already verified and how, (3) exact steps for you,
 and (4) what could **not** be tested. It is updated with every phase / update (newest first).
 
-Last updated: 2026-12-11 (redesign step 2: films list and film page) · Branch: `claude/laughing-heisenberg-ri2u0g`
+Last updated: 2026-12-11 (redesign steps 3–4: point of view, formats, commission chapter, testimonials, contact form) · Branch: `claude/laughing-heisenberg-ri2u0g`
 
 **Legend:** ✅ verified by the developer (evidence given) · 🧪 you test (steps given) · ⚠️ **not tested — focus here**
 
@@ -20,7 +20,7 @@ Needs Node 22 and Git. No accounts needed.
 git clone https://github.com/Salmanebf/Photographer_Portfolio && cd Photographer_Portfolio
 git checkout claude/laughing-heisenberg-ri2u0g
 npm ci
-npm run lint && npm run typecheck && npm test      # expect: all pass (214 tests; 5 are skipped without TEST_DATABASE_URL)
+npm run lint && npm run typecheck && npm test      # expect: all pass (228 tests; 5 are skipped without TEST_DATABASE_URL)
 npm run dev                                         # open http://localhost:3000
 ```
 
@@ -57,6 +57,8 @@ Everything the developer could **not** check. Tick them off as you verify; tell 
 | 🟡 | Windows/macOS local dev (in-process Postgres) | Tested on Linux only | U4 · step 1 |
 | 🔴 | **The real Studio inside the new `/admin/studio` box** (menu above it, popups/dialogs, phone), and returning to the same document after sign-in | No Sanity project; only the box geometry was checked | U11 |
 | 🔴 | **Owner area on the real HTTPS site**: sign-in with `ADMIN_PASSWORD`, `Secure` cookie, Preview URLs, locked when the variable is missing; the real Studio after sign-in | Nothing deployed; tested on a local built server | U10 |
+| 🔴 | **Your real offer (U16)**: the placeholder process steps, FAQ answers (proposal within a week, two rounds of changes, ownership, travel) and format lengths/contents are examples — confirm or change them; set your **"from" prices** (currency for your market) or leave them empty | Only you know your terms and prices | U16 · step 9 |
+| 🟠 | **Steps 3–4 in real Sanity (U16)**: the *Formats*, *FAQ*, *Selections & Press* and *Testimonials* editors; Safari/iPhone/Firefox; the contact email (Resend) showing format/timing/budget | Tested with the fake CMS, headless Chromium and a local Postgres 16 only | U16 |
 | 🟠 | **Films list + film page (U15)** with your real films: real preview loops and trailers (Bunny), the *Commission story* and *Selections & awards* fields in real Sanity, Safari/iPhone/Firefox, a real phone with several clips | Tested in headless Chromium with placeholder films, the fake CMS and a generated test clip | U15 |
 | 🟠 | **New fonts and gold accents (U14)** on Safari / iPhone / Firefox and a real phone; how the serif hero headline looks to you; font loading on a slow connection | Checked only in headless Chromium (desktop 1440 px, phone 390 px) | U14 |
 | 🟠 | **Hero round 1 + 1b (U12, U13)**: whether the ring motion/flip/sizes/"fullness" are what you want with your real wide/tall videos; six-to-eight clips at once on a real phone; Safari/iPhone/Firefox 3D flips + blur; real Bunny clips; the Hero fields and *Preview loop shape* in real Sanity | Judged from screenshots/numbers in headless Chromium with local test clips | U12, U13 |
@@ -67,6 +69,59 @@ Everything the developer could **not** check. Tick them off as you verify; tell 
 
 Neon (database) · Sanity (CMS) · Bunny (video) · Vercel (hosting). All have free tiers/trials; the step-by-step guide to create them and
 plug them in is [`SERVICES-SETUP.md`](./SERVICES-SETUP.md) (more detail in [`DEPLOYMENT.md`](./DEPLOYMENT.md) and [`PERFORMANCE.md`](./PERFORMANCE.md)).
+
+---
+
+## U16 · 2026-12-11 — Redesign steps 3–4: point of view, formats, "how a commission works", real testimonials, new contact form
+
+**What changed**
+- **Home order and menu:** Films → Point of view → *Commission* (cream chapter) → Voices → Contact. The menu is now
+  **Films · About · Commission · Contact** (French: Films · À propos · Commande · Contact).
+- **Point of view** (was "About"): your quote, portrait, paragraphs, a *How I film* line and *See the films*. **The fake numbers are
+  gone** (18+ documentaries, 34+ awards, 25+ countries, 12+ years badge) — removed from the Studio too. "Award-winning" is gone from
+  the footer and the Google description. The awards band is empty in the placeholders, so it is hidden.
+- **Formats** (cream chapter, *Commission a film*): **Company story · Artist portrait · Family story**, each with *For*, *Length*,
+  *You get*, an optional **Price** and an example film. **Start with this format** scrolls to the contact form with that choice already made.
+- **How a commission works** (same cream chapter): five steps side by side, the **reply time** (from your *Response time*), and
+  **Questions clients ask** (open/close). The page `/timeline` is now titled *How a commission works* and shows the questions too.
+- **Voices:** **real testimonials only.** The invented quotes were removed, so the section is hidden until you add real ones in the
+  Studio. With one quote it is large; with several, all are visible (no slideshow).
+- **Contact form:** *What kind of film?* (required — a clear message appears if it is skipped), *When do you need it?* and *Budget*
+  (optional), name, email, *Your story*. In your inbox and email each message shows **format / timing / budget**, and the format is its subject.
+- **In the Studio:** *Formats (what you offer)* (new fields), *Site Settings → How a commission works* (steps + **FAQ**),
+  *Selections & Press* (real ones only). See `CONTENT.md`.
+
+**What the developer verified, and how**
+| Check | Result |
+|---|---|
+| New tests first: formats model (translation, fallback, defaults, placeholders), FAQ (translation, empty answers dropped, empty list hides), "start with this format" (event + scroll), section render (formats with/without price and example film, reply time, FAQ) | pass |
+| Fake Sanity API: formats with price and example film in French, FAQ with English fallback (a question without an answer is not shown), a real-looking testimonial, the selections band | shown as expected (screenshots) |
+| `npm run lint`, `npm run typecheck`, `npm test` — **228 passed with a real PostgreSQL 16** (`TEST_DATABASE_URL`), 223 + 5 skipped without | pass |
+| `npm run build`, then the **built site with `DATABASE_URL` → a local PostgreSQL 16**, headless Chromium at 1440 px and 390 px, EN and FR: section order, menu, no fake numbers/awards/testimonials, FAQ opens, *Start with this format* → form pre-selected and in view, sending without a format → message, real send → **201**, form resets, keyboard picks a choice; the rows in Postgres hold `format / timing / budget` | pass, no console errors |
+| Owner inbox (`/admin/messages`, dev) lists the messages with *format*, *timing*, *budget* | pass |
+| Reduced motion: the formats and steps are fully visible (no waiting for animations) | pass |
+| Contrast on the cream chapter (measured in the browser): gold labels 6.6:1, grey text 7.1:1, body 16:1 | WCAG AA pass |
+
+**How you test it (15 minutes)**
+1. `npm run dev`, open `http://localhost:3000/en`. Menu: **Films · About · Commission · Contact**; click each → the page scrolls there.
+2. **Point of view**: no numbers (no 18+, 34+, years badge), no awards ticker under it.
+3. **Commission** (the cream part): three formats with *For / Length / You get*; no price (none set yet). Click **Start with this format**
+   under *Artist portrait* → the page scrolls to Contact with **An artist portrait** selected.
+4. Under the formats: five steps, **Reply time — Within 24 hours**, and the questions; click one → it opens.
+5. **Voices**: there is no testimonials section (none are real yet). Contact form: press **Send** without choosing a film type → a
+   message asks you to choose. Choose one, fill name/email/story (wait a few seconds) → *Message sent*.
+6. Open `/admin/messages` → the message shows *format*, *timing*, *budget*.
+7. Open `/en/timeline` → *How a commission works* with the questions. Repeat 1–5 in **French** and on your **phone**.
+8. **With content** (no account needed): run `npm run cms:mock` and the command it prints → a price on the first format, its example
+   film link, French FAQ, a testimonial, a selections band.
+9. **Your real offer:** read the placeholder steps, questions and formats (`src/lib/site.config.ts`, `src/features/services/content/`,
+   or the Studio once connected) and change anything that is not how you work; add your prices if you want them shown.
+
+**⚠️ Not tested by the developer**
+- **Your terms and prices** — the steps/FAQ/format texts are examples.
+- **Real Sanity** (the new editors), **Resend** email with the new answers, **Safari / iPhone / Firefox**, a real phone.
+- **The look of Voices with your real quotes** (tested with one mock quote only).
+- **French wording** of the new texts (draft, to be reviewed by a native speaker).
 
 ---
 

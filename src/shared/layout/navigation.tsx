@@ -10,13 +10,11 @@ import { dirOf } from '@/i18n/config'
 import type { SiteSettings } from '@/shared/content/types'
 import LanguageSwitcher from './language-switcher'
 
+/** In page order (the active link follows the scroll); the logo takes you back to the top */
 const navLinks = [
-  { href: '#home', key: 'home' },
+  { href: '#portfolio', key: 'films' },
   { href: '#about', key: 'about' },
-  { href: '#portfolio', key: 'projects' },
-  { href: '#services', key: 'services' },
-  { href: '#timeline', key: 'timeline' },
-  { href: '#testimonials', key: 'testimonials' },
+  { href: '#commission', key: 'commission' },
   { href: '#contact', key: 'contact' },
 ] as const
 

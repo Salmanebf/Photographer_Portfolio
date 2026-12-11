@@ -202,6 +202,20 @@ html, body { overflow-x: clip; }
 .stagger-children.revealed > *:nth-child(5) { transition-delay: 400ms; opacity: 1; transform: translateY(0); }
 .stagger-children.revealed > *:nth-child(6) { transition-delay: 500ms; opacity: 1; transform: translateY(0); }
 
+/* === CREAM READING CHAPTER === */
+/* A darker gold that stays readable on cream (follows the brand colour set in the Studio) */
+:root { --gold-ink: color-mix(in oklch, var(--gold) 58%, black); }
+/* Everything inside takes the cream colours: components keep using the same tokens */
+.surface-paper {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --muted-foreground: oklch(0.42 0.012 60);
+  --border: oklch(0.8 0.015 75);
+  --gold: var(--gold-ink);
+  background: var(--background);
+  color: var(--foreground);
+}
+
 /* === TYPE ROLES === */
 /* Titles: Cormorant, only at 32 px and up (thin when smaller) */
 .font-title {

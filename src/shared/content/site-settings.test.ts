@@ -24,13 +24,16 @@ describe('site settings without a CMS', () => {
     expect(fr.contact.email).toBe(en.contact.email)
   })
 
-  it('have placeholder awards and "how I work" steps in both languages, same count', () => {
+  it('have no invented awards, and the commission steps and FAQ in both languages, same count', () => {
     const en = staticSettings('en')
     const fr = staticSettings('fr')
-    expect(en.recognitions.length).toBeGreaterThan(0)
-    expect(fr.recognitions).toHaveLength(en.recognitions.length)
-    expect(en.process).toHaveLength(4)
-    expect(fr.process).toHaveLength(4)
+    expect(en.recognitions).toEqual([]) // no invented proof: the band stays hidden
+    expect(fr.recognitions).toEqual([])
+    expect(en.process).toHaveLength(5)
+    expect(fr.process).toHaveLength(5)
+    expect(en.faq.length).toBeGreaterThan(0)
+    expect(fr.faq).toHaveLength(en.faq.length)
+    fr.faq.forEach((f, i) => expect(f.question).not.toBe(en.faq[i].question))
     fr.process.forEach((s, i) => {
       expect(s.title).toBeTruthy()
       // a title can legitimately be spelled the same ("Production"), a description never is
@@ -82,8 +85,19 @@ describe('CMS site settings', () => {
     expect(own.recognitions).toEqual(['Prix A', 'Prize B'])
     const none = applySanitySettings(baseSettings(), { recognitions: [] }, 'en')
     expect(none.recognitions).toEqual([])
-    // field never saved → placeholder kept
-    expect(applySanitySettings(baseSettings(), {}, 'en').recognitions.length).toBeGreaterThan(0)
+    // field never saved → the (empty) placeholder list is kept
+    expect(applySanitySettings(baseSettings(), {}, 'en').recognitions).toEqual([])
+  })
+
+  it('reads the FAQ in the requested language, dropping questions without an answer; an empty list hides it', () => {
+    const s = applySanitySettings(
+      baseSettings(),
+      { faq: [{ question: { en: 'Q?', fr: 'Q ?' }, answer: { en: 'A.' } }, { question: { en: 'No answer' } }] },
+      'fr'
+    )
+    expect(s.faq).toEqual([{ question: 'Q ?', answer: 'A.' }])
+    expect(applySanitySettings(baseSettings(), { faq: [] }, 'en').faq).toEqual([])
+    expect(applySanitySettings(baseSettings(), {}, 'en').faq.length).toBeGreaterThan(0) // never saved → placeholders
   })
 
   it('reads the "how I work" steps, dropping empty ones', () => {

@@ -3,19 +3,16 @@
     "skipToContent": "Aller au contenu"
   },
   "nav": {
-    "home": "Accueil",
     "about": "À propos",
-    "projects": "Projets",
-    "services": "Services",
-    "timeline": "Déroulé",
-    "testimonials": "Avis",
     "contact": "Contact",
     "startProject": "Lancer un projet",
     "backToTop": "Retour en haut",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "primary": "Principale",
-    "mobilePrimary": "Principale (mobile)"
+    "mobilePrimary": "Principale (mobile)",
+    "films": "Films",
+    "commission": "Commande"
   },
   "language": {
     "label": "Langue",
@@ -27,10 +24,9 @@
     "viewProjects": "Voir mes projets"
   },
   "about": {
-    "label": "À propos",
-    "title": "L'histoire derrière l'objectif",
-    "years": "Ans",
-    "approach": "Approche et outils",
+    "label": "Point de vue",
+    "title": "Pourquoi je fais des films",
+    "approach": "Ma façon de filmer",
     "imageAlt": "{name}, cinéaste documentariste",
     "marqueeWords": [
       "Documentaire",
@@ -39,15 +35,16 @@
       "Réalité",
       "Culture",
       "Patrimoine"
-    ]
+    ],
+    "seeFilms": "Voir les films"
   },
   "films": {
     "label": "Sélection",
-    "title": "Projets",
+    "title": "Films",
     "description": "Chaque film est un voyage au cœur d'histoires vraies qui façonnent notre compréhension du monde.",
     "all": "Tous",
     "filterAria": "Filtrer les projets par catégorie",
-    "allFilms": "Tous les projets",
+    "allFilms": "Tous les films",
     "synopsis": "L'histoire",
     "gallery": "Images du film",
     "awards": "Sélections",
@@ -76,46 +73,56 @@
     "play": "Lire la bande-annonce de {title}"
   },
   "services": {
-    "label": "Services",
-    "title": "Ce que je propose",
-    "description": "Une réalisation documentaire de bout en bout, de l'idée initiale à la diffusion mondiale et à l'impact."
+    "label": "Commander un film",
+    "title": "Trois façons de raconter votre histoire",
+    "description": "Chaque film est fait pour une personne, une entreprise ou une famille. Voici les points de départ habituels — dites-moi si le vôtre est différent.",
+    "for": "Pour",
+    "length": "Durée",
+    "includes": "Vous recevez",
+    "from": "Prix",
+    "example": "Voir un exemple : {title}",
+    "start": "Commencer avec ce format"
   },
   "timeline": {
-    "label": "Déroulé",
-    "title": "De la première idée au montage final",
-    "description": "Chaque projet suit les mêmes étapes claires, pour que vous sachiez toujours ce qui vient ensuite.",
-    "more": "Voir le processus complet",
+    "label": "Comment se passe une commande",
+    "title": "D'une première conversation à votre film",
+    "description": "Les mêmes étapes claires à chaque fois, pour que vous sachiez toujours ce qui vient ensuite.",
+    "more": "Voir tout le déroulé",
     "back": "Retour à l'accueil",
-    "pageTitle": "Comment naît un projet",
-    "pageIntro": "Voici les étapes qui mènent d'une première conversation à un film terminé, prêt à être partagé.",
+    "pageTitle": "Comment se passe une commande",
+    "pageIntro": "D'une première conversation à un film terminé que vous pouvez partager — les étapes, ce que vous pouvez attendre à chacune, et les questions les plus fréquentes.",
     "step": "Étape {n}",
-    "stepsAria": "Étapes du projet",
-    "cta": "Racontez-moi votre histoire"
+    "stepsAria": "Étapes d'une commande",
+    "cta": "Racontez-moi votre histoire",
+    "reply": "Délai de réponse",
+    "replyNote": "Une réponse personnelle à chaque message.",
+    "faqTitle": "Les questions fréquentes"
   },
   "testimonials": {
-    "label": "Clients",
+    "label": "Témoignages",
     "title": "Ce que disent les clients",
-    "itemAria": "Témoignage {n}",
-    "previous": "Témoignage précédent",
-    "next": "Témoignage suivant"
+    "marqueeWords": [
+      "Paroles",
+      "Confiance",
+      "Histoire",
+      "Vérité"
+    ]
   },
   "contact": {
     "label": "Contact",
     "title": "Racontons votre histoire",
-    "description": "Vous avez une histoire qui mérite d'être racontée ? J'aimerais l'entendre.",
+    "description": "Dites-moi quel film vous imaginez et pour quand, à peu près. Je réponds personnellement à chaque message.",
     "honeypot": "Site web (laisser vide)",
     "name": "Nom",
     "email": "E-mail",
-    "project": "Projet",
-    "message": "Message",
+    "message": "Votre histoire",
     "namePlaceholder": "Votre nom",
     "emailPlaceholder": "votre@email.com",
-    "projectPlaceholder": "Parlez-moi de votre idée de documentaire",
-    "messagePlaceholder": "Votre histoire, votre vision et votre calendrier...",
+    "messagePlaceholder": "De qui parle-t-il, à qui s'adresse-t-il, et tout ce que je devrais savoir.",
     "send": "Envoyer le message",
     "sending": "Envoi...",
     "successTitle": "Message envoyé",
-    "successBody": "Merci de m'avoir écrit. Je vous répondrai sous 24 heures.",
+    "successBody": "Merci — je vous répondrai personnellement.",
     "errorTitle": "Erreur",
     "errorGeneric": "Une erreur est survenue. Veuillez réessayer ou m'écrire directement.",
     "available": "Disponible pour des projets",
@@ -138,7 +145,24 @@
       "too_many_links": "Veuillez inclure au maximum 3 liens dans votre message.",
       "rate_limited": "Trop de demandes — veuillez réessayer dans une minute.",
       "server_error": "Impossible de traiter votre message pour le moment"
-    }
+    },
+    "formatLegend": "Quel genre de film ?",
+    "formats": {
+      "company": "L'histoire d'une entreprise",
+      "artist": "Un portrait d'artiste",
+      "family": "Une histoire de famille",
+      "other": "Autre chose / je ne sais pas encore"
+    },
+    "formatRequired": "Choisissez le genre de film que vous imaginez (« Autre chose » convient très bien).",
+    "timingLegend": "Pour quand ? (facultatif)",
+    "timings": {
+      "asap": "Dès que possible",
+      "soon": "D'ici 3 mois",
+      "later": "Dans 3 à 6 mois",
+      "open": "Pas encore de date"
+    },
+    "budget": "Budget (facultatif)",
+    "budgetPlaceholder": "Une fourchette suffit"
   },
   "footer": {
     "navigation": "Navigation",

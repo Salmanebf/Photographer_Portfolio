@@ -10,7 +10,7 @@ export const site: DeepPartial<SiteSettings> = {
   seo: {
     title: 'Alex Rivera — Cinéaste documentariste et conteur visuel',
     description:
-      "Cinéma documentaire primé, au service d'histoires qui éclairent la condition humaine. Documentaires sur le patrimoine culturel, l'environnement et l'impact social.",
+      "Cinéma documentaire au service d'histoires qui éclairent la condition humaine. Documentaires sur le patrimoine culturel, l'environnement et l'impact social.",
     keywords: [
       'cinéaste documentariste',
       'réalisation de documentaires',
@@ -35,11 +35,6 @@ export const site: DeepPartial<SiteSettings> = {
       "Mon travail m'emmène aux quatre coins du monde — des banquises de l'Arctique aux villages d'Amazonie, des jardins urbains animés aux ateliers d'artisans silencieux. Je crois que le film documentaire est le médium le plus puissant dont nous disposons pour construire l'empathie et la compréhension entre les cultures.",
       "Chacun de mes documentaires commence par une question, pas par une réponse. J'aborde chaque histoire avec humilité, en laissant les personnes filmées guider le récit. Le résultat est un cinéma authentique, intime et profondément humain.",
     ],
-    stats: [
-      { value: '18+', label: 'Documentaires' },
-      { value: '34+', label: 'Récompenses' },
-      { value: '25+', label: 'Pays' },
-    ],
     tools: [
       'Cinéma vérité',
       'Observationnel',
@@ -59,42 +54,54 @@ export const site: DeepPartial<SiteSettings> = {
   },
   footer: {
     tagline:
-      "Un cinéma documentaire primé, pour des histoires qui éclairent, inspirent et font bouger les choses.",
+      "Des films documentaires pour les entreprises, les artistes et les familles — des histoires racontées avec leurs propres mots.",
   },
-  recognitions: [
-    'Sundance — Grand prix du jury',
-    'Cannes — Prix du climat',
-    'Berlin — Meilleur documentaire',
-    'Venise — Meilleur documentaire',
-    'Tribeca — Mention spéciale du jury',
-    'IDFA — Meilleur documentaire',
-    'SXSW — Prix du public',
-    'Hot Docs — Prix du public',
-    'Nominé aux Peabody',
-    'Nominé aux Emmy',
-    'Wildscreen — Panda d\'or',
-    'Jackson Wild — Grand Teton',
-  ],
+  recognitions: [],
   process: [
     {
-      title: 'Découverte',
+      title: 'Une première conversation',
       description:
-        'Recherche approfondie et immersion, création d\'un lien de confiance avec les communautés et identification du cœur émotionnel.',
+        "Vous me racontez l'histoire, à qui le film s'adresse et pour quand vous en avez besoin. Un appel ou un café — gratuit et sans engagement.",
     },
     {
-      title: 'Production',
+      title: 'Une proposition écrite',
       description:
-        'Longs tournages sur le terrain avec des caméras de cinéma, pour capter des moments authentiques et des entretiens intimes.',
+        "Sous une semaine : l'approche, le format, un plan de tournage, le calendrier et un prix fixe. Rien ne commence sans votre accord.",
     },
     {
-      title: 'Création',
+      title: 'Le tournage',
       description:
-        'Montage minutieux, conception sonore et étalonnage qui transforment les rushes en un récit captivant.',
+        "Surtout de l'observation : du temps avec les personnes, dans leurs lieux, à leur rythme. Des entretiens quand ils servent l'histoire.",
     },
     {
-      title: 'Impact',
+      title: 'Le montage et vos retours',
       description:
-        'Stratégie de festivals, distribution et campagnes d\'impact pour que votre documentaire touche et émeuve le public.',
+        "Vous voyez un premier montage, puis une version affinée. Deux séries de modifications sont comprises ; le film est fini avec étalonnage et mixage son.",
+    },
+    {
+      title: 'La livraison',
+      description:
+        "Le film et ses versions courtes, dans tous les formats nécessaires — et un lien de projection privé si le film n'est pas destiné au public.",
+    },
+  ],
+  faq: [
+    {
+      question: 'Combien de temps faut-il pour un film ?',
+      answer:
+        "En général quatre à huit semaines entre la première conversation et la livraison d'un film court ; les portraits plus longs et les films de famille se planifient ensemble.",
+    },
+    {
+      question: 'Vous déplacez-vous ?',
+      answer: 'Oui. Les déplacements sont prévus et chiffrés dans la proposition, sans surprise.',
+    },
+    {
+      question: 'À qui appartient le film ?',
+      answer:
+        "Vous recevez le droit d'utiliser le film comme prévu dans la proposition ; je ne le montre dans mon portfolio que si vous êtes d'accord.",
+    },
+    {
+      question: 'Un film de famille peut-il rester privé ?',
+      answer: "Toujours. Les films privés ne sont jamais publiés — vous recevez un lien privé et les fichiers à conserver.",
     },
   ],
 }

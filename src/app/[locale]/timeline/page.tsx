@@ -30,7 +30,7 @@ export async function generateMetadata({
   }
 }
 
-/** The full step-by-step page (the design of this page is finished in a later round). */
+/** The Process page: how a commission works, every step in full, the reply time and the FAQ. */
 export default async function TimelinePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
@@ -53,7 +53,7 @@ export default async function TimelinePage({ params }: { params: Promise<{ local
           <h1 className="mt-8 font-title text-5xl sm:text-7xl">{t('pageTitle')}</h1>
           <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">{t('pageIntro')}</p>
         </div>
-        <Timeline steps={settings.process} variant="full" />
+        <Timeline steps={settings.process} faq={settings.faq} replyTime={settings.contact.responseTime} variant="full" />
       </main>
       <Footer settings={settings} />
     </div>

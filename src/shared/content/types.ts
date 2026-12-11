@@ -24,15 +24,16 @@ export type SiteSettings = {
   about: {
     quote: { first: string; accent: string }
     image: string
-    yearsBadge: string
     paragraphs: string[]
-    stats: { value: string; label: string }[]
+    /** How he films (approach, kit) — shown as a short list */
     tools: string[]
   }
   /** Scrolling band of awards / press mentions. Empty = the band is hidden. */
   recognitions: string[]
-  /** Timeline steps (how a project comes together) */
+  /** Timeline steps (how a commission comes together) */
   process: { title: string; description: string }[]
+  /** Questions clients ask, shown under "How a commission works" and on the process page. Empty = hidden. */
+  faq: { question: string; answer: string }[]
   contact: {
     email: string
     location: string

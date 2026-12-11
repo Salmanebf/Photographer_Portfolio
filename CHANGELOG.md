@@ -2,6 +2,23 @@
 
 Notable changes, newest first. Roadmap status lives in [`docs/ROADMAP.md`](./docs/ROADMAP.md).
 
+## 2026-12-11 — Redesign steps 3–4: point of view, formats, how a commission works, real testimonials, new contact form
+
+- **Point of view** replaces "About": quote, portrait, paragraphs, a "How I film" line and *See the films*. The fake numbers
+  (18+ documentaries, 34+ awards, 25+ countries, 12+ years) are **removed from the model and the Studio**; "Award-winning" is gone
+  from the footer and the search description; the placeholder awards band is empty (hidden).
+- **Formats** (Studio: *Formats (what you offer)*): *Company story · Artist portrait · Family story* with who it is for, typical
+  length, what you get, an optional **"from" price** (empty = not shown) and an example film; *Start with this format* scrolls to the
+  contact form with that format chosen.
+- **How a commission works**: five steps side by side, the **reply time** (from *Response time*) and a new **FAQ** (Studio field,
+  empty = hidden); `/timeline` is now titled *How a commission works* and shows the FAQ too. Formats and steps share **one cream
+  chapter** (`.surface-paper`, AA contrast measured: 6.6:1 to 16:1).
+- **Menu:** Films · About · Commission · Contact. **Home order:** Films → Point of view → Commission → Voices → Contact.
+- **Voices:** real testimonials only — the invented placeholder quotes are removed, so the section is hidden until real ones are
+  added; all quotes are shown (no carousel).
+- **Contact form:** *What kind of film?* (required), *When?* and *Budget* (optional), *Your story*; the answers reach the inbox and
+  email as `format / timing / budget` (no database change). Tests: 228 with a database (223 + 5). `docs/TESTING.md` entry U16.
+
 ## 2026-12-11 — Redesign step 2: films list and "screening room" film page
 
 - **Films list:** a film index (serif title, credit line *year · runtime · place · your role*) beside a **"now showing" frame** in the

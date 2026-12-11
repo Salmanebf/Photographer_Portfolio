@@ -27,7 +27,7 @@ export const siteConfig = {
   seo: {
     title: 'Alex Rivera — Documentary Filmmaker & Visual Storyteller',
     description:
-      'Award-winning documentary filmmaker telling stories that illuminate the human condition. Cultural heritage, environmental, and social impact documentaries.',
+      'Documentary filmmaker telling stories that illuminate the human condition. Cultural heritage, environmental, and social impact documentaries.',
     keywords: [
       'documentary filmmaker',
       'cinematographer',
@@ -57,16 +57,10 @@ export const siteConfig = {
       accent: ' you uncover it.',
     },
     image: '/images/about-doc.png',
-    yearsBadge: '12+',
     paragraphs: [
       "I'm Alex Rivera, a documentary filmmaker dedicated to telling stories that illuminate the human condition and inspire change.",
       'My work takes me to the farthest corners of the globe — from Arctic ice sheets to Amazonian villages, from bustling urban gardens to quiet artisan workshops. I believe documentary film is the most powerful medium we have for building empathy and understanding across cultures.',
       'Every documentary I create begins with a question, not an answer. I approach each story with humility, letting the subjects guide the narrative. The result is cinema that feels authentic, intimate, and deeply human.',
-    ],
-    stats: [
-      { value: '18+', label: 'Documentaries' },
-      { value: '34+', label: 'Awards Won' },
-      { value: '25+', label: 'Countries' },
     ],
     tools: [
       'Cinematic Vérité',
@@ -97,49 +91,63 @@ export const siteConfig = {
     },
   },
 
-  /* === RECOGNITION — the scrolling band of awards/press. Leave the list empty to hide it === */
-  recognitions: [
-    'Sundance — Grand Jury Prize',
-    'Cannes — Climate Prize',
-    'Berlin — Best Documentary',
-    'Venice — Best Documentary',
-    'Tribeca — Special Jury',
-    'IDFA — Best Doc',
-    'SXSW — Audience Award',
-    'Hot Docs — Audience Award',
-    'Peabody Nominee',
-    'Emmy Nominee',
-    'Wildscreen — Golden Panda',
-    'Jackson Wild — Grand Teton',
-  ],
+  /* === RECOGNITION — the scrolling band of REAL selections/awards/press only. Empty = the band is hidden === */
+  recognitions: [] as string[],
 
-  /* === PROCESS — the Timeline steps === */
+  /* === PROCESS — how a commission works (home chapter + the Process page) === */
   process: [
     {
-      title: 'Discovery',
+      title: 'A first conversation',
       description:
-        'Deep research and immersion, building trust with communities and identifying the emotional core.',
+        'You tell me the story, who the film is for and roughly when you need it. A call or a coffee — free, and no commitment.',
     },
     {
-      title: 'Production',
+      title: 'A written proposal',
       description:
-        'Extended field shoots with cinematic cameras, capturing authentic moments and intimate interviews.',
+        'Within a week: the approach, the format, a shooting plan, the schedule and a fixed price. Nothing starts until you agree.',
     },
     {
-      title: 'Crafting',
+      title: 'Filming',
       description:
-        'Meticulous editing, sound design, and color grading that transforms raw footage into a compelling narrative.',
+        'Mostly observational: time with the people, in their places, at their pace. Interviews when they serve the story.',
     },
     {
-      title: 'Impact',
+      title: 'Edit and your feedback',
       description:
-        'Festival strategy, distribution, and impact campaigns ensuring your documentary reaches and moves audiences.',
+        'You see a first cut, then a refined one. Two rounds of changes are included; the film is finished with grading and a sound mix.',
+    },
+    {
+      title: 'Delivery',
+      description:
+        'The film and its short versions, in every format you need — and a private screening link if the film is not meant to be public.',
+    },
+  ],
+
+  /* === FAQ — questions clients ask (empty = hidden) === */
+  faq: [
+    {
+      question: 'How long does a film take?',
+      answer:
+        'Usually four to eight weeks from the first conversation to delivery for a short film; longer portraits and family films are planned together.',
+    },
+    {
+      question: 'Do you travel?',
+      answer: 'Yes. Travel is planned and priced in the proposal, so there are no surprises.',
+    },
+    {
+      question: 'Who owns the film?',
+      answer:
+        'You receive the right to use the film as agreed in the proposal; I keep the right to show it in my portfolio only if you say yes.',
+    },
+    {
+      question: 'Can a family film stay private?',
+      answer: 'Always. Private films are never published — you get a private link and the files to keep.',
     },
   ],
 
   /* === FOOTER === */
   footer: {
     tagline:
-      'Award-winning documentary filmmaker telling stories that illuminate, inspire, and drive change.',
+      'Documentary films for companies, artists and families — stories told in their own words.',
   },
 } as const

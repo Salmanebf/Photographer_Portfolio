@@ -5,6 +5,10 @@ import { getTestimonials } from './data'
 import { normalizeSanityTestimonial } from './normalize'
 
 describe('testimonials', () => {
+  it('has no invented placeholder quotes (the section stays hidden until real ones are added)', () => {
+    expect(staticTestimonials('en')).toEqual([])
+    expect(staticTestimonials('fr')).toEqual([])
+  })
   it('are translated in French while names stay the same', () => {
     const en = staticTestimonials('en')
     staticTestimonials('fr').forEach((t, i) => {

@@ -73,7 +73,7 @@ export default defineConfig({
             S.documentTypeListItem('project').title('Documentary Projects').icon(PlayIcon),
             S.documentTypeListItem('photoSeries').title('Photo Series').icon(ImagesIcon),
             S.divider(),
-            S.documentTypeListItem('service').title('Services').icon(ThListIcon),
+            S.documentTypeListItem('service').title('Formats (what you offer)').icon(ThListIcon),
             S.documentTypeListItem('testimonial').title('Testimonials').icon(CommentIcon),
           ]),
     }),

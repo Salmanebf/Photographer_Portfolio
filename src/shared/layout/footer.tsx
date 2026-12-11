@@ -7,11 +7,9 @@ import { useRouter } from '@/i18n/routing'
 import type { SiteSettings } from '@/shared/content/types'
 
 const navLinks = [
-  { key: 'home', href: '#home' },
+  { key: 'films', href: '#portfolio' },
   { key: 'about', href: '#about' },
-  { key: 'projects', href: '#portfolio' },
-  { key: 'services', href: '#services' },
-  { key: 'timeline', href: '#timeline' },
+  { key: 'commission', href: '#commission' },
   { key: 'contact', href: '#contact' },
 ] as const
 
